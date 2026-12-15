@@ -151,6 +151,7 @@ function SkillNode({
   const anchorRef = useRef();
   const badgeRef = useRef();
   const worldPos = useMemo(() => new THREE.Vector3(), []);
+  const lastRef = useRef({ scale: -1, opacity: -1 });
 
   useFrame(({ camera }) => {
     if (!anchorRef.current || !badgeRef.current) return;
@@ -159,8 +160,14 @@ function SkillNode({
     const t = THREE.MathUtils.clamp((16.5 - dist) / 7.5, 0, 1);
     const scale = compact ? 0.66 + t * 0.28 : 0.72 + t * 0.34;
     const opacity = 0.54 + t * 0.46;
-    badgeRef.current.style.transform = `scale(${scale.toFixed(3)})`;
-    badgeRef.current.style.opacity = opacity.toFixed(3);
+    if (Math.abs(scale - lastRef.current.scale) > 0.008) {
+      lastRef.current.scale = scale;
+      badgeRef.current.style.transform = `scale(${scale.toFixed(3)})`;
+    }
+    if (Math.abs(opacity - lastRef.current.opacity) > 0.015) {
+      lastRef.current.opacity = opacity;
+      badgeRef.current.style.opacity = opacity.toFixed(2);
+    }
   });
 
   return (

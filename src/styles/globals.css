@@ -232,14 +232,69 @@ a {
     radial-gradient(50% 40% at 85% 20%, color-mix(in srgb, var(--accent-secondary) 10%, transparent) 0%, transparent 72%);
 }
 
-/* Mobile GPU optimization */
+/* Mobile GPU optimization — eliminate expensive fixed backdrop-blur repaints */
 @media (max-width: 768px) {
   .surface-card,
-  .glass-panel {
+  .glass-panel,
+  .nav-pill {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: var(--surface);
   }
+}
+
+/* Hover lift only on real pointer devices (prevents sticky hover on touch) */
+.card-lift {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* GPU-only CSS Orbital Simulation for Mobile (Zero WebGL / Zero JS loop) */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbit-cw 30s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-ccw {
+  animation: orbit-ccw 44s linear infinite;
+  will-change: transform;
+}
+
+.orbit-item-counter-cw {
+  animation: orbit-ccw 30s linear infinite;
+  will-change: transform;
+}
+
+.orbit-item-counter-ccw {
+  animation: orbit-cw 44s linear infinite;
+  will-change: transform;
 }
 
 /* Lenis smooth scroll styles */

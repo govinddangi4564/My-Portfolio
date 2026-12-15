@@ -142,10 +142,12 @@ export default function ParticleGridBackground({ theme, lightMode = false }) {
       }
     };
 
+    const isStaticMode = isMobileDevice || reduceMotion.matches;
+
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      pixelRatio = isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      pixelRatio = isStaticMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * pixelRatio);
       canvas.height = Math.floor(height * pixelRatio);
       canvas.style.width = `${width}px`;
@@ -155,22 +157,10 @@ export default function ParticleGridBackground({ theme, lightMode = false }) {
       drawFrame(0);
     };
 
-    let isScrolling = false;
-    let scrollTimeout = null;
-
-    const handleScroll = () => {
-      if (!isMobileDevice) return;
-      isScrolling = true;
-      if (scrollTimeout) clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        isScrolling = false;
-      }, 150);
-    };
-
     const draw = (time = 0) => {
-      if (reduceMotion.matches) return;
+      if (isStaticMode) return;
 
-      if (!isVisibleRef.current || isScrolling) {
+      if (!isVisibleRef.current) {
         rafRef.current = window.requestAnimationFrame(draw);
         return;
       }
@@ -187,19 +177,16 @@ export default function ParticleGridBackground({ theme, lightMode = false }) {
     };
 
     resize();
-    if (!reduceMotion.matches) {
+    if (!isStaticMode) {
       rafRef.current = window.requestAnimationFrame(draw);
     }
 
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      if (scrollTimeout) clearTimeout(scrollTimeout);
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     };
   }, [theme, lightMode]);

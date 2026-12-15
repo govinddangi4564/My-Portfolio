@@ -296,7 +296,7 @@ export default function App() {
     </MotionConfig>
   );
 
-  if (prefersReducedMotion) return appTree;
+  if (useLightVisuals || prefersReducedMotion) return appTree;
 
   return (
     <ReactLenis

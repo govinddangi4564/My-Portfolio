@@ -7,8 +7,6 @@ import {
   Check,
   MapPin,
   Cpu,
-  Layers,
-  Award,
   FlaskConical,
 } from "lucide-react";
 import {
@@ -52,15 +50,18 @@ const coreStack = [
   { name: "Gemini AI", icon: SiGooglegemini, color: "text-accent" },
 ];
 
-const mobileOrbitSkills = [
+const innerOrbitSkills = [
   { name: "Java", Icon: FaJava, color: "text-[#e76f51]" },
   { name: "Spring", Icon: SiSpringboot, color: "text-[#6DB33F]" },
-  { name: "Hibernate", Icon: SiHibernate, color: "text-[#b5a642]" },
-  { name: "APIs", Icon: TbApi, color: "text-sky-400" },
+  { name: "React", Icon: FaReact, color: "text-[#61DAFB]" },
+  { name: "Gemini", Icon: SiGooglegemini, color: "text-accent" },
   { name: "MySQL", Icon: SiMysql, color: "text-[#4479A1]" },
   { name: "Postgres", Icon: SiPostgresql, color: "text-[#336791]" },
-  { name: "React", Icon: FaReact, color: "text-[#61DAFB]" },
-  { name: "Gemini AI", Icon: SiGooglegemini, color: "text-accent" },
+];
+
+const outerOrbitSkills = [
+  { name: "Hibernate", Icon: SiHibernate, color: "text-[#b5a642]" },
+  { name: "APIs", Icon: TbApi, color: "text-sky-400" },
   { name: "Kafka", Icon: SiApachekafka, color: "text-text" },
   { name: "Redis", Icon: SiRedis, color: "text-[#dc382d]" },
   { name: "JWT", Icon: SiJsonwebtokens, color: "text-violet-400" },
@@ -77,49 +78,77 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-function HeroCoreFallback() {
+function OrbitSkillRing({ skills, radiusPercent, direction }) {
+  const ringClass = direction === "cw" ? "orbit-ring-cw" : "orbit-ring-ccw";
+  const counterClass =
+    direction === "cw" ? "orbit-item-counter-cw" : "orbit-item-counter-ccw";
+
   return (
-    <div className="relative w-full rounded-3xl border border-[var(--border)] bg-surface/85 overflow-hidden p-4 sm:p-6 flex flex-col items-center gap-5 shadow-lg">
-      <div className="absolute inset-0 ambient-spotlight opacity-80 pointer-events-none" />
-
-      {/* Compact Orbital Emblem */}
-      <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center shrink-0">
-        <div className="absolute inset-0 rounded-full border border-accent/25 animate-spin-slow" />
-        <div className="absolute inset-4 rounded-full border border-dashed border-accent-secondary/30" />
-        <div className="absolute inset-9 rounded-full bg-accent-soft border border-accent/35 flex flex-col items-center justify-center text-center px-2 shadow-md">
-          <Cpu size={24} className="text-accent mb-1" />
-          <span className="font-syne text-xs sm:text-sm font-bold text-text leading-tight">
-            AI + Java
-          </span>
-          <span className="font-mono text-[0.55rem] uppercase tracking-wider text-muted mt-0.5 leading-tight">
-            Systems Core
-          </span>
-        </div>
-
-        <span className="absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-surface border border-[var(--border-strong)] font-mono text-[0.6rem] font-semibold text-text inline-flex items-center gap-1 shadow-sm">
-          <Layers size={10} className="text-accent shrink-0" /> Spring Cloud
-        </span>
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-surface border border-[var(--border-strong)] font-mono text-[0.6rem] font-semibold text-text inline-flex items-center gap-1 shadow-sm">
-          <Award size={10} className="text-accent-secondary shrink-0" /> Top 106 AI
-        </span>
-      </div>
-
-      {/* Crisp Zero-Overlap 4x4 Skill Tile Grid (All 16 Skills) */}
-      <div className="relative w-full grid grid-cols-4 gap-2">
-        {mobileOrbitSkills.map(({ name, Icon, color }) => (
+    <div className={`absolute inset-0 pointer-events-none ${ringClass}`}>
+      {skills.map(({ name, Icon, color }, i) => {
+        const angle = (i / skills.length) * Math.PI * 2;
+        const left = 50 + Math.cos(angle) * radiusPercent;
+        const top = 50 + Math.sin(angle) * radiusPercent;
+        return (
           <div
             key={name}
-            className="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl bg-surface-elevated/90 border border-[var(--border)] min-w-0"
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${left}%`, top: `${top}%` }}
           >
-            <Icon size={17} className={`${color} shrink-0`} />
-            <span className="font-mono text-[0.58rem] font-semibold text-muted truncate max-w-full leading-none">
-              {name}
-            </span>
+            <div className={`flex flex-col items-center gap-0.5 ${counterClass}`}>
+              <div className="w-8 h-8 rounded-lg bg-surface-elevated border border-[var(--border-strong)] shadow-md flex items-center justify-center">
+                <Icon size={16} className={color} />
+              </div>
+              <span className="font-mono text-[8.5px] font-bold text-text/90 whitespace-nowrap leading-none">
+                {name}
+              </span>
+            </div>
           </div>
-        ))}
+        );
+      })}
+    </div>
+  );
+}
+
+function MobileSkillsOrbit() {
+  return (
+    <div className="relative w-full max-w-[356px] mx-auto aspect-square rounded-3xl border border-[var(--border)] bg-surface overflow-hidden shadow-lg p-2">
+      <div className="absolute inset-0 ambient-spotlight opacity-70 pointer-events-none" />
+
+      {/* Subtle Orbital Track Rings */}
+      <div className="absolute inset-[6%] rounded-full border border-accent/20 pointer-events-none" />
+      <div className="absolute inset-[22%] rounded-full border border-dashed border-accent-secondary/25 pointer-events-none" />
+
+      {/* Outer Ring (10 skills, GPU counter-clockwise) */}
+      <OrbitSkillRing
+        skills={outerOrbitSkills}
+        radiusPercent={43}
+        direction="ccw"
+      />
+
+      {/* Inner Ring (6 skills, GPU clockwise) */}
+      <OrbitSkillRing
+        skills={innerOrbitSkills}
+        radiusPercent={27}
+        direction="cw"
+      />
+
+      {/* Center Core */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78px] h-[78px] rounded-full bg-accent-soft border border-accent/45 flex flex-col items-center justify-center text-center shadow-[0_0_24px_rgba(56,189,248,0.2)]">
+        <Cpu size={20} className="text-accent mb-0.5" />
+        <span className="font-syne text-[10px] font-extrabold text-text leading-tight">
+          AI + Java
+        </span>
+        <span className="font-mono text-[7px] uppercase tracking-wider text-accent-secondary font-bold">
+          Core
+        </span>
       </div>
     </div>
   );
+}
+
+function HeroCoreFallback() {
+  return <MobileSkillsOrbit />;
 }
 
 export default function Hero({
@@ -304,24 +333,22 @@ export default function Hero({
           </motion.div>
         </div>
 
-        {/* RIGHT COLUMN: Interactive 3D Orbiting Core (Desktop + Mobile, Fallback for Reduced Motion / No WebGL) */}
+        {/* RIGHT COLUMN: GPU CSS Orbit on Mobile (60fps, Zero WebGL) / Interactive 3D Core on Desktop */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center w-full"
         >
-          {disable3D ? (
-            <div className="w-full max-w-[440px]">
-              <HeroCoreFallback />
-            </div>
+          {disable3D || lightVisuals ? (
+            <MobileSkillsOrbit />
           ) : (
             <>
-              <div className="relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[480px] aspect-square">
+              <div className="relative w-full max-w-[460px] lg:max-w-[480px] aspect-square">
                 <Suspense fallback={<HeroCoreFallback />}>
                   <HeroCanvas
                     theme={theme}
-                    lightMode={lightVisuals}
+                    lightMode={false}
                     fallback={<HeroCoreFallback />}
                   />
                 </Suspense>
