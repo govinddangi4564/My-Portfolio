@@ -1,111 +1,121 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { skillTabs } from '../data/skills';
-import TiltCard from './TiltCard';
-import SectionParallax from './SectionParallax';
-import { Server, Globe, Terminal, Sparkles, CheckCircle2 } from 'lucide-react';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { skillTabs } from "../data/skills";
+import TiltCard from "./TiltCard";
+import {
+  Server,
+  BrainCircuit,
+  Globe,
+  Database,
+  CheckCircle2,
+} from "lucide-react";
 
 const tabKeys = [
-  { key: 'backend', label: 'Backend & Java Ecosystem', icon: Server, count: `${skillTabs.backend.length} Techs` },
-  { key: 'frontend', label: 'Frontend & UI Engineering', icon: Globe, count: `${skillTabs.frontend.length} Techs` },
-  { key: 'tools', label: 'DevOps, Tools & IDEs', icon: Terminal, count: `${skillTabs.tools.length} Tools` },
+  { key: "backend", label: "Backend & Microservices", shortLabel: "Backend", icon: Server },
+  { key: "ai", label: "AI & Integration", shortLabel: "AI & NLP", icon: BrainCircuit },
+  { key: "frontend", label: "Frontend & UI", shortLabel: "Frontend", icon: Globe },
+  { key: "devops", label: "Data, Cloud & DevOps", shortLabel: "Data & Cloud", icon: Database },
 ];
 
-
 export default function Skills() {
-  const [active, setActive] = useState('backend');
+  const [active, setActive] = useState("backend");
 
   return (
-    <SectionParallax id="skills" className="section-container">
+    <section id="skills" className="section-container relative z-10">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
         className="mb-8"
       >
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-          <span className="font-mono text-[0.74rem] uppercase tracking-widest text-rose-300 font-semibold">
-            03. technical telemetry
-          </span>
+        <div className="section-eyebrow mb-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
+          <span>03. Technical Skills</span>
         </div>
-        <h2 className="font-syne text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          My Skills &amp; Tech Stack
-        </h2>
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-4 items-baseline">
-          <div className="text-white text-lg sm:text-xl">
-            <div className="font-semibold">I build systems for people</div>
-            <div className="font-serif font-normal italic text-rose-300">
-              I can Design, Architect, Deploy
-            </div>
-          </div>
-          <p className="font-body text-[0.9rem] sm:text-[1rem] text-zinc-400 leading-relaxed">
-            Specializing in the Java &amp; Spring Boot ecosystem for high-throughput backends and React for modern client interfaces. Focused on ACID transactional reliability, secure authentication, and low-latency system performance.
-          </p>
-        </div>
+        <h2 className="section-heading">Skills &amp; Engineering Stack</h2>
+        <p className="font-body text-[0.95rem] sm:text-[1.02rem] text-muted mt-2 max-w-2xl leading-relaxed">
+          Grouped across distributed Java backends, applied AI integration, modern
+          React frontends, and relational / cloud infrastructure.
+        </p>
       </motion.div>
 
-      {/* Tab Buttons */}
-      <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8">
+      {/* Category Tabs — 2x2 grid on phones, inline row on sm+ */}
+      <div
+        role="tablist"
+        aria-label="Skill categories"
+        className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-6 sm:mb-8"
+      >
         {tabKeys.map((tab) => {
           const isSelected = active === tab.key;
+          const count = skillTabs[tab.key]?.length || 0;
           return (
             <button
               key={tab.key}
+              role="tab"
+              aria-selected={isSelected}
               onClick={() => setActive(tab.key)}
               type="button"
-              className={`cursor-pointer select-none rounded-xl px-4 sm:px-5 py-2 font-mono text-[0.74rem] sm:text-[0.8rem] transition-all duration-200 flex items-center gap-2.5 ${isSelected
-                  ? 'bg-white text-black font-bold shadow-md scale-[1.02]'
-                  : 'bg-zinc-900/90 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                }`}
+              className={`relative inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 min-h-[42px] py-2 font-mono text-[0.7rem] sm:text-[0.76rem] font-semibold transition-colors border min-w-0 ${
+                isSelected
+                  ? "cta-primary border-transparent shadow-sm"
+                  : "bg-surface border-[var(--border)] text-muted hover:text-text hover:border-[var(--border-strong)]"
+              }`}
             >
-              <tab.icon size={15} />
-              <span>{tab.label.split(' ')[0]}</span>
-              <span className={`text-[0.6rem] px-2 py-0.5 rounded-full border hidden sm:inline-block ${isSelected ? 'bg-zinc-200 text-black border-zinc-300' : 'bg-black/40 text-zinc-400 border-white/10'}`}>
-                {tab.count}
+              <tab.icon size={14} className="shrink-0" />
+              <span className="sm:hidden truncate">{tab.shortLabel}</span>
+              <span className="hidden sm:inline">{tab.label}</span>
+              <span
+                className={`text-[0.6rem] sm:text-[0.62rem] px-1.5 py-0.5 rounded-full shrink-0 ${
+                  isSelected
+                    ? "bg-black/15 text-current"
+                    : "bg-surface-elevated text-dimmed"
+                }`}
+              >
+                {count}
               </span>
             </button>
           );
         })}
       </div>
 
-      {/* Skill Grid */}
+      {/* Skills Grid */}
       <AnimatePresence mode="wait">
         <motion.div
           key={active}
+          role="tabpanel"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.25 }}
-          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.22 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"
         >
           {skillTabs[active].map((skill) => (
             <TiltCard
               key={skill.name}
-              maxTilt={8}
-              className="p-4 sm:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 flex flex-col justify-between group cursor-default hover:border-zinc-700 hover:shadow-[0_15px_35px_rgba(0,0,0,0.6)] transition-all"
+              hoverY={-3}
+              className="surface-card surface-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3"
             >
-              <div className="mb-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-[1.4rem] sm:text-[1.8rem] transition-transform duration-300 group-hover:scale-110 shrink-0">
-                    {skill.icon}
+              <div className="flex items-center gap-3.5">
+                <span className="w-11 h-11 rounded-xl bg-surface-elevated border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">
+                  {skill.icon}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-syne text-[0.98rem] font-bold text-text leading-snug">
+                    {skill.name}
+                  </h3>
+                  <span className="font-mono text-[0.62rem] uppercase tracking-wider text-accent font-semibold block mt-0.5">
+                    {skill.tier}
                   </span>
-                  <div className="min-w-0">
-                    <h4 className="font-syne text-[0.92rem] sm:text-[1.05rem] font-bold text-white group-hover:text-rose-300 transition-colors truncate">
-                      {skill.name}
-                    </h4>
-                    <span className="font-mono text-[0.58rem] sm:text-[0.64rem] text-zinc-400 uppercase tracking-wider block truncate font-medium">
-                      {skill.tier}
-                    </span>
-                  </div>
                 </div>
               </div>
 
-              {/* Real Project Association Pill */}
-              <div className="pt-2.5 border-t border-zinc-800/80 flex items-center gap-1.5">
-                <CheckCircle2 size={11} className="text-rose-300 shrink-0" />
-                <span className="font-mono text-[0.62rem] sm:text-[0.68rem] text-zinc-400 truncate" title={skill.usedIn}>
+              <div className="pt-3 border-t border-[var(--border)] flex items-start gap-2">
+                <CheckCircle2
+                  size={13}
+                  className="text-accent-secondary shrink-0 mt-0.5"
+                />
+                <span className="font-body text-[0.78rem] sm:text-[0.82rem] text-muted leading-snug">
                   {skill.usedIn}
                 </span>
               </div>
@@ -113,7 +123,6 @@ export default function Skills() {
           ))}
         </motion.div>
       </AnimatePresence>
-    </SectionParallax>
+    </section>
   );
 }
-

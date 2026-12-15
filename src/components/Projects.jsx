@@ -1,9 +1,17 @@
-import { useState, useCallback, useRef, useMemo } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { useState, useCallback, useMemo, lazy, Suspense } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
-import ProjectsShowcase3D from "./ProjectsShowcase3D";
-import { ArrowRight, ChevronLeft, ChevronRight, Filter } from "lucide-react";
+import { trackEvent } from "../utils/analytics";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Box,
+  LayoutGrid,
+} from "lucide-react";
+
+const ProjectsShowcase3D = lazy(() => import("./ProjectsShowcase3D"));
 
 const CATEGORIES = [
   { id: "all", label: "All Systems" },
@@ -14,128 +22,124 @@ const CATEGORIES = [
 
 export default function Projects({ theme, lightVisuals = false }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [viewMode, setViewMode] = useState("grid"); // 'grid' | '3d'
   const [selected, setSelected] = useState(0);
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "all") return projects;
-    if (selectedCategory === "java") {
-      return projects.filter(
-        (p) =>
-          p.tags.some((t) => t.toLowerCase().includes("java") || t.toLowerCase().includes("spring") || t.toLowerCase().includes("jsp") || t.toLowerCase().includes("hibernate"))
-      );
-    }
-    if (selectedCategory === "ai") {
-      return projects.filter(
-        (p) =>
-          p.tags.some((t) => t.toLowerCase().includes("nlp") || t.toLowerCase().includes("machine learning") || t.toLowerCase().includes("bert") || t.toLowerCase().includes("python") || t.toLowerCase().includes("gemini"))
-      );
-    }
-    if (selectedCategory === "web") {
-      return projects.filter(
-        (p) =>
-          p.tags.some((t) => t.toLowerCase().includes("react") || t.toLowerCase().includes("full stack") || t.toLowerCase().includes("web developer") || t.toLowerCase().includes("javascript"))
-      );
-    }
-    return projects;
+    return projects.filter((p) => p.categories?.includes(selectedCategory));
   }, [selectedCategory]);
 
   const getCategoryCount = (id) => {
     if (id === "all") return projects.length;
-    if (id === "java") return projects.filter((p) => p.tags.some((t) => t.toLowerCase().includes("java") || t.toLowerCase().includes("spring") || t.toLowerCase().includes("jsp") || t.toLowerCase().includes("hibernate"))).length;
-    if (id === "ai") return projects.filter((p) => p.tags.some((t) => t.toLowerCase().includes("nlp") || t.toLowerCase().includes("machine learning") || t.toLowerCase().includes("bert") || t.toLowerCase().includes("python") || t.toLowerCase().includes("gemini"))).length;
-    if (id === "web") return projects.filter((p) => p.tags.some((t) => t.toLowerCase().includes("react") || t.toLowerCase().includes("full stack") || t.toLowerCase().includes("web developer") || t.toLowerCase().includes("javascript"))).length;
-    return 0;
+    return projects.filter((p) => p.categories?.includes(id)).length;
   };
 
-  const displayProjects = filteredProjects;
+  const safeSelected =
+    filteredProjects.length > 0 ? selected % filteredProjects.length : 0;
+  const activeProject = filteredProjects[safeSelected] || projects[0];
+
+  const handleCategoryChange = (id) => {
+    setSelectedCategory(id);
+    setSelected(0);
+  };
 
   const goNext = useCallback(() => {
-    setSelected((prev) => (prev + 1) % projects.length);
-  }, []);
+    setSelected((prev) =>
+      filteredProjects.length ? (prev + 1) % filteredProjects.length : 0
+    );
+  }, [filteredProjects.length]);
 
   const goPrev = useCallback(() => {
-    setSelected((prev) => (prev - 1 + projects.length) % projects.length);
-  }, []);
+    setSelected((prev) =>
+      filteredProjects.length
+        ? (prev - 1 + filteredProjects.length) % filteredProjects.length
+        : 0
+    );
+  }, [filteredProjects.length]);
 
-  const activeProject = projects[selected] || projects[0];
-
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
-  const bgRotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
-  const bgY2 = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
+  const visibleProjects =
+    selectedCategory === "all" ? filteredProjects.slice(0, 6) : filteredProjects;
+  const hiddenCount =
+    selectedCategory === "all"
+      ? Math.max(0, filteredProjects.length - visibleProjects.length)
+      : 0;
 
   return (
-    <section id="projects" ref={containerRef} className="section-container relative z-10">
-
-      {/* Parallax Ambient Background Elements */}
-      {!lightVisuals && (
-        <motion.div
-          style={{ y: bgY, rotate: bgRotate }}
-          className="hidden md:block absolute top-1/4 -right-1/4 w-[500px] h-[500px] bg-brand-pink/[0.02] rounded-full blur-[100px] pointer-events-none -z-10"
-        />
-      )}
-      {!lightVisuals && (
-        <motion.div
-          style={{ y: bgY2 }}
-          className="hidden md:block absolute bottom-1/4 -left-1/4 w-[400px] h-[400px] bg-brand-purple/[0.02] rounded-full blur-[80px] pointer-events-none -z-10"
-        />
-      )}
-
+    <section id="projects" className="section-container relative z-10">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
         className="mb-8"
       >
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-          <span className="font-mono text-[0.74rem] uppercase tracking-widest text-rose-300 font-semibold">
-            02. selected systems &amp; architectures
-          </span>
+        <div className="section-eyebrow mb-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
+          <span>02. Selected Work</span>
         </div>
-        <h2 className="font-syne text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          Featured Production Architectures
-        </h2>
-        <div className="mt-3 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-3 items-baseline">
-          <div className="text-white text-lg sm:text-xl">
-            <div className="font-semibold">Engineered for production</div>
-            <div className="font-serif font-normal italic text-rose-300">
-              High throughput, ACID reliability &amp; modern UI
-            </div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h2 className="section-heading">Featured Projects &amp; Systems</h2>
+            <p className="font-body text-[0.95rem] sm:text-[1.02rem] text-muted mt-2 max-w-2xl leading-relaxed">
+              Distributed Spring Cloud backends, AI decision platforms powered by
+              Google Gemini and Sentence-BERT, and full-stack web applications.
+            </p>
           </div>
-          <p className="font-body text-[0.92rem] sm:text-[1rem] text-zinc-400 leading-relaxed">
-            Explore interactive 3D telemetry and inspect each system&apos;s architectural design, security filters, database layers, and live production endpoints.
-          </p>
+
+          {!lightVisuals && (
+            <div className="inline-flex items-center p-1 rounded-xl bg-surface border border-[var(--border)] self-start">
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-[0.7rem] font-semibold transition-colors ${
+                  viewMode === "grid"
+                    ? "cta-primary"
+                    : "text-muted hover:text-text"
+                }`}
+              >
+                <LayoutGrid size={13} /> Grid
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("3d")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-[0.7rem] font-semibold transition-colors ${
+                  viewMode === "3d"
+                    ? "cta-primary"
+                    : "text-muted hover:text-text"
+                }`}
+              >
+                <Box size={13} /> 3D View
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Category Filters with Counts */}
-        <div className="flex flex-wrap items-center gap-2.5 mt-6">
-          <span className="font-mono text-[0.68rem] text-zinc-500 flex items-center gap-1 mr-1">
-            <Filter size={12} /> Filter:
-          </span>
+        {/* Category Filter Tabs */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 mt-6">
           {CATEGORIES.map((cat) => {
-            const isCatActive = selectedCategory === cat.id;
-            const count = getCategoryCount(cat.id);
+            const isActive = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`cursor-pointer select-none rounded-lg px-4 py-1.5 font-mono text-[0.74rem] transition-all duration-200 flex items-center gap-2 ${isCatActive
-                    ? "bg-white text-black font-bold shadow-md scale-[1.02]"
-                    : "bg-zinc-900/90 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
-                  }`}
+                onClick={() => handleCategoryChange(cat.id)}
+                className={`inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 min-h-[40px] py-2 font-mono text-[0.7rem] sm:text-[0.72rem] font-semibold transition-all border ${
+                  isActive
+                    ? "cta-primary border-transparent shadow-sm"
+                    : "bg-surface border-[var(--border)] text-muted hover:text-text hover:border-[var(--border-strong)]"
+                }`}
               >
-                <span>{cat.label}</span>
-                <span className={`text-[0.62rem] px-1.5 py-0.2 rounded-full font-bold ${isCatActive ? 'bg-zinc-200 text-black' : 'bg-zinc-800 text-zinc-400'}`}>
-                  {count}
+                <span className="truncate">{cat.label}</span>
+                <span
+                  className={`text-[0.6rem] sm:text-[0.62rem] px-1.5 py-0.5 rounded-full shrink-0 ${
+                    isActive
+                      ? "bg-black/15 text-current dark:bg-black/20"
+                      : "bg-surface-elevated text-dimmed"
+                  }`}
+                >
+                  {getCategoryCount(cat.id)}
                 </span>
               </button>
             );
@@ -143,238 +147,186 @@ export default function Projects({ theme, lightVisuals = false }) {
         </div>
       </motion.div>
 
-      {/* INTERACTIVE 3D HOLOGRAPHIC CONSOLE */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.7 }}
-        className="mb-12 rounded-3xl bg-zinc-950/80 border border-zinc-800/90 overflow-hidden shadow-2xl relative"
-      >
-        {/* TOP CONSOLE TELEMETRY BAR */}
-        <div className="px-4 sm:px-6 py-3 border-b border-zinc-800/80 bg-zinc-900/60 flex items-center justify-between font-mono text-[0.65rem] sm:text-[0.72rem] text-zinc-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-white font-bold tracking-wider uppercase">3D System Reactor</span>
-            <span className="text-zinc-600 hidden sm:inline">·</span>
-            <span className="text-zinc-400 hidden sm:inline">HOLOGRAPHIC VIEW</span>
+      {/* Optional Lazy-Loaded 3D Carousel */}
+      {viewMode === "3d" && !lightVisuals && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-10 surface-card rounded-2xl overflow-hidden"
+        >
+          <div className="px-4 sm:px-5 py-3 border-b border-[var(--border)] bg-surface-elevated/70 flex items-center justify-between font-mono text-[0.68rem] text-muted">
+            <span className="inline-flex items-center gap-2 text-text font-semibold uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-accent-secondary animate-pulse" />
+              3D Project Carousel
+            </span>
+            <span>
+              {String(safeSelected + 1).padStart(2, "0")} /{" "}
+              {String(filteredProjects.length).padStart(2, "0")}
+            </span>
           </div>
 
-          <div className="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300 font-semibold hidden md:block">
-            SYS [0{selected + 1} / 0{projects.length}]
-          </div>
-
-          <div className="flex items-center gap-1.5 text-zinc-400">
-            <span className="text-rose-300">↺</span>
-            <span className="tracking-wider uppercase">Drag to Rotate</span>
-          </div>
-        </div>
-
-        {/* 3D VIEWPORT WITH CORNER HUD BRACKETS */}
-        <div className="relative w-full h-[320px] sm:h-[400px] overflow-hidden bg-zinc-950/90">
-          {/* Cybernetic Corner Markers */}
-          <div className="absolute top-3 left-3 text-zinc-600 font-mono text-xs select-none pointer-events-none z-20">+</div>
-          <div className="absolute top-3 right-3 text-zinc-600 font-mono text-xs select-none pointer-events-none z-20">+</div>
-          <div className="absolute bottom-3 left-3 text-zinc-600 font-mono text-xs select-none pointer-events-none z-20">+</div>
-          <div className="absolute bottom-3 right-3 text-zinc-600 font-mono text-xs select-none pointer-events-none z-20">+</div>
-
-          <ProjectsShowcase3D
-            projects={projects}
-            selected={selected}
-            onSelect={setSelected}
-            theme={theme}
-            lightMode={lightVisuals}
-          />
-
-          {/* Navigation Arrows */}
-          <div className="absolute top-1/2 -translate-y-1/2 left-3 right-3 flex justify-between pointer-events-none z-30">
-            <button
-              type="button"
-              data-cursor="pointer"
-              onClick={goPrev}
-              className="pointer-events-auto w-10 h-10 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-600 transition-all shadow-lg backdrop-blur-md"
-              aria-label="Previous project"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              data-cursor="pointer"
-              onClick={goNext}
-              className="pointer-events-auto w-10 h-10 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-600 transition-all shadow-lg backdrop-blur-md"
-              aria-label="Next project"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </div>
-
-        {/* HORIZONTAL SYSTEM DOCK SCROLLER */}
-        <div className="px-4 py-3 border-t border-b border-zinc-800/80 bg-zinc-900/40 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="font-mono text-[0.62rem] text-zinc-500 uppercase tracking-wider shrink-0 mr-1 hidden sm:inline">
-            SYSTEM DOCK:
-          </span>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {projects.map((p, idx) => {
-              const isCurrent = selected === idx;
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => setSelected(idx)}
-                  className={`px-3 py-1.5 rounded-xl font-mono text-[0.68rem] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                    isCurrent
-                      ? 'bg-white text-black font-bold shadow-md scale-105'
-                      : 'bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                  }`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-rose-500' : 'bg-zinc-600'}`} />
-                  <span className="text-[0.6rem] opacity-70">0{idx + 1}</span>
-                  <span>{p.shortName || p.name.split(' ')[0]}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* DOCKED ACTIVE TELEMETRY COCKPIT */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeProject.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25 }}
-            className="p-4 sm:p-5 bg-zinc-900/70 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 relative overflow-hidden"
-          >
-            {activeProject.bgImage && (
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-5 blur-md pointer-events-none"
-                style={{ backgroundImage: `url(${activeProject.bgImage})` }}
-              />
-            )}
-
-            <div className="flex items-center gap-3.5 relative z-10">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center shrink-0 shadow-inner">
-                {activeProject.icon}
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <p className="font-mono text-[0.62rem] uppercase tracking-widest text-zinc-400 font-semibold">
-                    Target Telemetry Lock · 0{selected + 1}
-                  </p>
+          <div className="relative h-[320px] sm:h-[400px] bg-bg/60">
+            <Suspense
+              fallback={
+                <div className="h-full w-full flex items-center justify-center font-mono text-xs text-muted">
+                  Loading interactive 3D showcase...
                 </div>
-                <h3 className="font-syne text-[1.15rem] sm:text-[1.28rem] font-bold text-white mt-0.5">
+              }
+            >
+              <ProjectsShowcase3D
+                projects={filteredProjects}
+                selected={safeSelected}
+                onSelect={setSelected}
+                theme={theme}
+                lightMode={lightVisuals}
+              />
+            </Suspense>
+
+            <div className="absolute top-1/2 -translate-y-1/2 left-3 right-3 flex justify-between pointer-events-none z-20">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous project"
+                className="pointer-events-auto w-9 h-9 rounded-xl bg-surface/90 border border-[var(--border-strong)] flex items-center justify-center text-text hover:border-accent/50 shadow-md"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next project"
+                className="pointer-events-auto w-9 h-9 rounded-xl bg-surface/90 border border-[var(--border-strong)] flex items-center justify-center text-text hover:border-accent/50 shadow-md"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+
+          <div className="px-4 py-2.5 border-t border-[var(--border)] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {filteredProjects.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setSelected(idx)}
+                className={`px-3 py-1.5 rounded-lg font-mono text-[0.68rem] whitespace-nowrap transition-colors border ${
+                  safeSelected === idx
+                    ? "cta-primary border-transparent font-bold"
+                    : "bg-surface border-[var(--border)] text-muted hover:text-text"
+                }`}
+              >
+                {p.shortName}
+              </button>
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeProject.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="p-4 sm:p-5 border-t border-[var(--border)] bg-surface/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <h3 className="font-syne text-lg font-bold text-text">
                   {activeProject.name}
                 </h3>
+                <p className="font-body text-xs sm:text-sm text-muted mt-0.5 line-clamp-2 max-w-2xl">
+                  {activeProject.description}
+                </p>
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 relative z-10 lg:ml-auto w-full lg:w-auto justify-between lg:justify-end">
-              {activeProject.github && (
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={activeProject.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl border border-zinc-800 text-zinc-300 font-mono text-[0.72rem] uppercase font-semibold hover:text-white hover:border-zinc-600 bg-zinc-950/80 transition-all shadow-sm"
+                  onClick={() =>
+                    trackEvent("project_github_click", {
+                      project: activeProject.shortName || activeProject.name,
+                      source: "carousel_3d",
+                    })
+                  }
+                  className="px-3.5 py-2 rounded-xl border border-[var(--border-strong)] bg-surface font-mono text-[0.7rem] font-semibold text-text hover:border-accent/50"
                 >
-                  Code Repo →
+                  Source Code
                 </a>
-              )}
-              {activeProject.live && activeProject.live !== "#" && (
-                <a
-                  href={activeProject.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2 rounded-xl bg-white text-black font-mono text-[0.72rem] uppercase font-bold hover:bg-zinc-200 transition-all shadow-md"
-                >
-                  Launch Live System ↗
-                </a>
-              )}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </motion.div>
+                {activeProject.live && activeProject.live !== "#" && (
+                  <a
+                    href={activeProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("project_live_click", {
+                        project: activeProject.shortName || activeProject.name,
+                        source: "carousel_3d",
+                      })
+                    }
+                    className="px-4 py-2 rounded-xl cta-primary font-mono text-[0.7rem] font-bold"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      )}
 
-      {/* ASYMMETRICAL FLAGSHIP BENTO SHOWCASE (Top 3 Projects per category) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-        {displayProjects.length > 0 && (
-          /* #1 Flagship Project - Large Panoramic Banner (Full width on desktop) */
-          <motion.div
-            key={displayProjects[0].id}
-            layout
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="md:col-span-2 h-full"
-          >
-            <ProjectCard
-              project={displayProjects[0]}
-              featured={true}
-              active={selected === projects.findIndex((proj) => proj.id === displayProjects[0].id)}
-              onFocus={() => {
-                const idx = projects.findIndex((proj) => proj.id === displayProjects[0].id);
-                if (idx !== -1) setSelected(idx);
-              }}
-            />
-          </motion.div>
-        )}
-
-        {/* #2 and #3 Complementary Systems (Side-by-side) */}
-        {displayProjects.slice(1, 3).map((p, i) => (
-          <motion.div
-            key={p.id}
-            layout
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: (i + 1) * 0.08 }}
-            className="h-full"
-          >
-            <ProjectCard
-              project={p}
-              featured={false}
-              active={selected === projects.findIndex((proj) => proj.id === p.id)}
-              onFocus={() => {
-                const idx = projects.findIndex((proj) => proj.id === p.id);
-                if (idx !== -1) setSelected(idx);
-              }}
-            />
-          </motion.div>
-        ))}
+      {/* Bento Project Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+        {visibleProjects.map((project, index) => {
+          const isPanoramic = selectedCategory === "all" && index === 0;
+          return (
+            <motion.div
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.2) }}
+              className={isPanoramic ? "md:col-span-2" : ""}
+            >
+              <ProjectCard
+                project={project}
+                featured={isPanoramic}
+                onFocus={() => {
+                  const idx = filteredProjects.findIndex(
+                    (p) => p.id === project.id
+                  );
+                  if (idx !== -1) setSelected(idx);
+                }}
+              />
+            </motion.div>
+          );
+        })}
       </div>
 
-      {/* CURATED REPOSITORY EXPLORER / THE VAULT BANNER */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="p-6 sm:p-8 rounded-2xl bg-zinc-950/80 border border-zinc-800/90 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg"
-      >
+      {/* Full Archive CTA */}
+      <div className="surface-card rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-center sm:text-left">
-          <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-zinc-500" />
-            <span className="font-mono text-[0.68rem] text-zinc-400 uppercase tracking-widest font-bold">
-              Engineering Archive · The Vault
-            </span>
-          </div>
-          <h3 className="font-syne text-xl sm:text-2xl font-bold text-white">
-            Looking for all {projects.length} systems &amp; repositories?
+          <h3 className="font-syne text-lg sm:text-xl font-bold text-text">
+            {hiddenCount > 0
+              ? `Browse ${hiddenCount} more systems in the full archive`
+              : `Explore the complete ${projects.length}-project archive`}
           </h3>
-          <p className="font-body text-sm text-zinc-400 mt-1 max-w-lg">
-            Explore complete database layers, Hibernate DALs, NLP machine learning pipelines, and full-stack side projects in the vault.
+          <p className="font-body text-sm text-muted mt-1">
+            Filter and search every Java microservice, Hibernate/JPA persistence
+            layer, AI build, and full-stack web app.
           </p>
         </div>
 
         <a
           href="#all-projects"
-          data-cursor="pointer"
-          className="inline-flex items-center gap-3 rounded-xl bg-white px-6 sm:px-8 py-3.5 text-black font-mono text-[0.78rem] uppercase font-bold tracking-wider hover:bg-zinc-200 transition-all shadow-md shrink-0 group"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl cta-primary px-6 min-h-[44px] py-3 font-mono text-[0.75rem] uppercase font-bold tracking-wider shrink-0 group"
         >
-          <span>Explore All {projects.length} Systems</span>
-          <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform" />
+          <span>View All {projects.length} Projects</span>
+          <ArrowRight
+            size={15}
+            className="group-hover:translate-x-1 transition-transform"
+          />
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

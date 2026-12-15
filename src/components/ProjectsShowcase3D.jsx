@@ -1,38 +1,29 @@
-import { useRef, useEffect, useMemo } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox, Text, Float, Sparkles } from "@react-three/drei";
 import { useInView } from "framer-motion";
 import * as THREE from "three";
 
-const PROJECT_COLORS = ["#10b981", "#06b6d4", "#f59e0b", "#38bdf8", "#34d399", "#60a5fa"];
+const PROJECT_COLORS = ["#38bdf8", "#10b981", "#60a5fa", "#22d3ee", "#34d399"];
 
-function ProjectPanel({
-  project,
-  index,
-  total,
-  selected,
-  onSelect,
-  theme,
-}) {
+function ProjectPanel({ project, index, total, selected, onSelect, theme }) {
   const meshRef = useRef();
-  const angle = (index / total) * Math.PI * 2;
-  const radius = 4.2;
+  const angle = (index / Math.max(total, 1)) * Math.PI * 2;
+  const radius = Math.max(3.8, total * 0.42);
   const color = project.color || PROJECT_COLORS[index % PROJECT_COLORS.length];
   const name = project.shortName || project.name;
 
   useFrame((state) => {
     if (!meshRef.current) return;
-    const targetScale = selected ? 1.25 : 1;
-    meshRef.current.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
-
-    if (selected) {
-      meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.08;
-    } else {
-      meshRef.current.rotation.y += (0 - meshRef.current.rotation.y) * 0.1;
-    }
+    const targetScale = selected ? 1.22 : 1;
+    meshRef.current.scale.lerp(
+      new THREE.Vector3(targetScale, targetScale, targetScale),
+      0.1
+    );
+    meshRef.current.rotation.y = selected
+      ? Math.sin(state.clock.elapsedTime * 1.4) * 0.06
+      : meshRef.current.rotation.y * 0.9;
   });
-
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   return (
     <group
@@ -41,93 +32,54 @@ function ProjectPanel({
     >
       <group ref={meshRef}>
         <mesh
-          className="project-3d-node"
           onClick={(e) => {
             e.stopPropagation();
             onSelect(index);
           }}
-          onPointerOver={(e) => e.stopPropagation()}
-          onPointerOut={(e) => e.stopPropagation()}
         >
-          <RoundedBox args={[2.4, 1.5, 0.12]} radius={0.06} smoothness={isMobile ? 1 : 2}>
-            {selected ? (
-              isMobile ? (
-                <meshStandardMaterial
-                  color={color}
-                  emissive={color}
-                  emissiveIntensity={0.6}
-                  metalness={0.8}
-                  roughness={0.1}
-                />
-              ) : (
-                <meshPhysicalMaterial
-                  color={color}
-                  emissive={color}
-                  emissiveIntensity={0.6}
-                  metalness={0.8}
-                  roughness={0.1}
-                  clearcoat={1}
-                  clearcoatRoughness={0.1}
-                  transparent
-                  opacity={0.95}
-                />
-              )
-            ) : (
-              isMobile ? (
-                <meshStandardMaterial
-                  color={theme === "light" ? "#e2e8f0" : "#0f172a"}
-                  metalness={0.6}
-                  roughness={0.4}
-                />
-              ) : (
-                <meshPhysicalMaterial
-                  color={theme === "light" ? "#e2e8f0" : "#0f172a"}
-                  metalness={0.7}
-                  roughness={0.3}
-                  clearcoat={0.4}
-                  clearcoatRoughness={0.3}
-                  transparent
-                  opacity={0.75}
-                />
-              )
-            )}
+          <RoundedBox args={[2.3, 1.45, 0.12]} radius={0.07} smoothness={2}>
+            <meshPhysicalMaterial
+              color={
+                selected
+                  ? color
+                  : theme === "light"
+                    ? "#e2e8f0"
+                    : "#111827"
+              }
+              emissive={selected ? color : "#000000"}
+              emissiveIntensity={selected ? 0.35 : 0}
+              metalness={0.5}
+              roughness={0.28}
+              clearcoat={0.6}
+              transparent
+              opacity={selected ? 0.95 : 0.85}
+            />
           </RoundedBox>
         </mesh>
 
-        {/* Glowing edge frame */}
-        <mesh position={[0, 0, 0.07]}>
-          <planeGeometry args={[2.5, 1.6]} />
-          <meshBasicMaterial color={color} transparent opacity={selected ? 0.35 : 0.12} />
-        </mesh>
-
         <Text
-          position={[0, 0.25, 0.1]}
+          position={[0, 0.2, 0.09]}
           fontSize={0.18}
-          color={selected ? "#ffffff" : theme === "light" ? "#0f172a" : "#f8fafc"}
-          fontWeight="bold"
+          color={selected ? "#090b10" : theme === "light" ? "#0f172a" : "#f4f6fa"}
           anchorX="center"
           anchorY="middle"
-          maxWidth={2}
+          maxWidth={1.95}
           textAlign="center"
         >
           {name}
         </Text>
 
         <Text
-          position={[0, -0.2, 0.1]}
+          position={[0, -0.22, 0.09]}
           fontSize={0.1}
-          color={color}
+          color={selected ? "#0f172a" : color}
           anchorX="center"
           anchorY="middle"
-          maxWidth={2}
+          maxWidth={1.9}
           textAlign="center"
         >
-          {project.status?.toUpperCase() || "PROJECT"}
+          {project.status === "live" ? "LIVE DEMO" : "COMPLETED"}
         </Text>
-
-        {selected && (
-          <pointLight position={[0, 0, 1]} intensity={2} color={color} distance={4} />
-        )}
       </group>
     </group>
   );
@@ -138,12 +90,13 @@ function Carousel({ projects, selected, onSelect, theme }) {
   const targetRotation = useRef(0);
 
   useEffect(() => {
-    targetRotation.current = -(selected / projects.length) * Math.PI * 2;
+    targetRotation.current = -(selected / Math.max(projects.length, 1)) * Math.PI * 2;
   }, [selected, projects.length]);
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
-    groupRef.current.rotation.y += (targetRotation.current - groupRef.current.rotation.y) * delta * 3;
+    groupRef.current.rotation.y +=
+      (targetRotation.current - groupRef.current.rotation.y) * delta * 3.2;
   });
 
   return (
@@ -163,81 +116,51 @@ function Carousel({ projects, selected, onSelect, theme }) {
   );
 }
 
-function CentralOrb({ theme }) {
-  const ref = useRef();
-
-  useFrame((state) => {
-    if (ref.current) {
-      ref.current.rotation.x = state.clock.elapsedTime * 0.3;
-      ref.current.rotation.y = state.clock.elapsedTime * 0.5;
-    }
-  });
-
-  const orbColor = theme === "light" ? "#18181b" : "#ffffff";
-
-  return (
-    <Float speed={2} floatIntensity={0.6}>
-      <mesh ref={ref}>
-        <icosahedronGeometry args={[0.55, 2]} />
-        <meshPhysicalMaterial
-          color={orbColor}
-          emissive={orbColor}
-          emissiveIntensity={0.25}
-          roughness={0.1}
-          metalness={0.95}
-          clearcoat={1}
-          clearcoatRoughness={0.1}
-          transparent
-          opacity={0.85}
-        />
-      </mesh>
-    </Float>
-  );
-}
-
 function Scene({ projects, selected, onSelect, theme, lightMode }) {
   const { gl } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
-  const rectRef = useRef(null);
 
   useEffect(() => {
     const canvas = gl.domElement;
-    const updateRect = () => {
-      rectRef.current = canvas.getBoundingClientRect();
-    };
-    updateRect();
-
     const onMove = (e) => {
-      const rect = rectRef.current || canvas.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       mouse.current = {
-        x: ((e.clientX - rect.left) / rect.width - 0.5) * 0.6,
-        y: ((e.clientY - rect.top) / rect.height - 0.5) * 0.3,
+        x: ((e.clientX - rect.left) / rect.width - 0.5) * 0.5,
+        y: ((e.clientY - rect.top) / rect.height - 0.5) * 0.25,
       };
     };
-
     canvas.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("resize", updateRect, { passive: true });
-    return () => {
-      canvas.removeEventListener("mousemove", onMove);
-      window.removeEventListener("resize", updateRect);
-    };
+    return () => canvas.removeEventListener("mousemove", onMove);
   }, [gl]);
+
+  const camZ = Math.max(9.5, projects.length * 0.95);
 
   useFrame((state) => {
     state.camera.position.x += (mouse.current.x * 2 - state.camera.position.x) * 0.05;
-    state.camera.position.y += (-mouse.current.y * 1.5 + 0.5 - state.camera.position.y) * 0.05;
+    state.camera.position.y +=
+      (-mouse.current.y * 1.4 + 0.55 - state.camera.position.y) * 0.05;
+    state.camera.position.z += (camZ - state.camera.position.z) * 0.05;
     state.camera.lookAt(0, 0, 0);
   });
 
-
   return (
     <>
-      <ambientLight intensity={theme === "light" ? 0.6 : 0.35} />
-      <pointLight position={[5, 5, 5]} intensity={1.5} color="#10b981" />
-      <pointLight position={[-5, -3, 3]} intensity={1} color="#06b6d4" />
-      <spotLight position={[0, 8, 0]} intensity={0.8} angle={0.5} penumbra={1} color="#f59e0b" />
+      <ambientLight intensity={theme === "light" ? 0.85 : 0.45} />
+      <pointLight position={[6, 6, 6]} intensity={1.3} color="#38bdf8" />
+      <pointLight position={[-6, -3, 4]} intensity={0.9} color="#10b981" />
 
-      <CentralOrb theme={theme} />
+      <Float speed={2} floatIntensity={0.45}>
+        <mesh>
+          <icosahedronGeometry args={[0.6, 2]} />
+          <meshStandardMaterial
+            color={theme === "light" ? "#0284c7" : "#38bdf8"}
+            wireframe
+            transparent
+            opacity={0.45}
+          />
+        </mesh>
+      </Float>
+
       <Carousel
         projects={projects}
         selected={selected}
@@ -246,75 +169,88 @@ function Scene({ projects, selected, onSelect, theme, lightMode }) {
       />
 
       {!lightMode && (
-        <Sparkles count={typeof window !== 'undefined' && window.innerWidth < 768 ? 20 : 40} scale={10} size={2} speed={0.4} color="#06b6d4" opacity={0.4} />
-      )}
-
-      {/* Floor reflection grid */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.8, 0]}>
-        <planeGeometry args={[20, 20]} />
-        <meshBasicMaterial
-          color={theme === "light" ? "#059669" : "#10b981"}
-          transparent
-          opacity={0.05}
-          wireframe
+        <Sparkles
+          count={28}
+          scale={12}
+          size={1.6}
+          speed={0.3}
+          color="#38bdf8"
+          opacity={0.35}
         />
-      </mesh>
+      )}
     </>
   );
 }
 
-export default function ProjectsShowcase3D({ projects, selected, onSelect, theme, lightMode = false }) {
+export default function ProjectsShowcase3D({
+  projects,
+  selected,
+  onSelect,
+  theme,
+  lightMode = false,
+}) {
   const displayProjects = useMemo(() => projects, [projects]);
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { margin: "200px" });
+  const cleanupRef = useRef(null);
+  const [contextLost, setContextLost] = useState(false);
+  const isInView = useInView(containerRef, { margin: "120px" });
 
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+    };
+  }, []);
+
+  if (contextLost) {
+    return (
+      <div className="w-full h-full flex items-center justify-center font-mono text-xs text-muted px-4 text-center">
+        3D preview paused — WebGL context was reset by your browser. Switch to Grid view or refresh.
+      </div>
+    );
+  }
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[260px] sm:h-[440px] rounded-3xl overflow-hidden glass-panel project-showcase-3d touch-pan-y"
+      className="relative w-full h-full cursor-grab active:cursor-grabbing"
       style={{ touchAction: "pan-y" }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-accent2/5 pointer-events-none z-10" />
-      {isInView && (
-        <Canvas
-          camera={{ position: [0, 0.5, 9], fov: 45 }}
-          dpr={lightMode || isMobile ? [1, 1] : [1, 1.25]}
-          gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-          style={{ touchAction: "pan-y" }}
-        >
-          <Scene
-            projects={displayProjects}
-            selected={selected}
-            onSelect={onSelect}
-            theme={theme}
-            lightMode={lightMode}
-          />
-        </Canvas>
-      )}
-
-      <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20 pointer-events-none">
-        {displayProjects.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            data-cursor="pointer"
-            onClick={() => onSelect(i)}
-            className={`pointer-events-auto w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-              selected === i
-                ? "bg-accent scale-125 shadow-[0_0_12px_var(--accent)]"
-                : "bg-dimmed/50 hover:bg-accent/60"
-            }`}
-            aria-label={`Select ${p.name}`}
-          />
-        ))}
-      </div>
-
-      <p className="absolute top-4 right-4 font-mono text-[0.6rem] text-dimmed uppercase tracking-widest z-20 pointer-events-none">
-        Click a panel to explore
+      <Canvas
+        frameloop={isInView ? "always" : "never"}
+        camera={{ position: [0, 0.55, 11], fov: 44 }}
+        dpr={lightMode ? [1, 1.25] : [1, 1.5]}
+        gl={{
+          antialias: !lightMode,
+          alpha: true,
+          powerPreference: lightMode ? "default" : "high-performance",
+        }}
+        style={{ touchAction: "pan-y" }}
+        onCreated={({ gl }) => {
+          const canvas = gl.domElement;
+          const handleLost = (event) => {
+            event.preventDefault();
+            setContextLost(true);
+          };
+          const handleRestored = () => setContextLost(false);
+          canvas.addEventListener("webglcontextlost", handleLost, false);
+          canvas.addEventListener("webglcontextrestored", handleRestored, false);
+          cleanupRef.current = () => {
+            canvas.removeEventListener("webglcontextlost", handleLost, false);
+            canvas.removeEventListener("webglcontextrestored", handleRestored, false);
+          };
+        }}
+      >
+        <Scene
+          projects={displayProjects}
+          selected={selected}
+          onSelect={onSelect}
+          theme={theme}
+          lightMode={lightMode}
+        />
+      </Canvas>
+      <p className="absolute top-3 right-3 font-mono text-[0.6rem] uppercase tracking-wider text-dimmed pointer-events-none">
+        Click a panel to focus
       </p>
     </div>
   );
 }
-

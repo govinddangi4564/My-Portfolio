@@ -1,36 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
 
-  <!-- Basic SEO -->
-  <title>Govind Dangi | Java Full Stack Developer & Software Engineer Portfolio</title>
+  <!-- Prevent theme flash before React mounts -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(theme);
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Primary SEO -->
+  <title>Govind Dangi | AI + Java Full Stack Developer &amp; Software Engineer</title>
   <meta name="description"
-    content="Govind Dangi is a Java Full Stack Developer, Software Engineer, and Backend Developer from India. Specializing in Java, Spring Boot, React, and Full Stack Web Development." />
+    content="Portfolio of Govind Dangi — AI + Java Full Stack Developer and Software Engineer specializing in Java 17, Spring Boot, Microservices, REST APIs, Hibernate/JPA, MySQL/PostgreSQL, React.js, and Gemini/NLP AI systems." />
   <meta name="author" content="Govind Dangi" />
   <meta name="keywords"
-    content="Govind Dangi, Govind Dangi Portfolio, Java Developer, Full Stack Developer, Java Full Stack Developer, Software Engineer, Software Developer, Backend Developer, Fresher Software Engineer, Junior Java Developer, Spring Boot Developer, React Developer" />
+    content="Govind Dangi, AI Java Full Stack Developer, Java Full Stack Developer, Software Engineer, Spring Boot Developer, Microservices, React Developer, REST APIs, Hibernate JPA, MySQL, PostgreSQL, Gemini AI" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://govinddangi.vercel.app/" />
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://govinddangi.vercel.app/" />
-  <meta property="og:title" content="Govind Dangi | Java Full Stack Developer & Software Engineer" />
+  <meta property="og:title" content="Govind Dangi | AI + Java Full Stack Developer &amp; Software Engineer" />
   <meta property="og:description"
-    content="Govind Dangi is a Java Full Stack Developer and Software Engineer building scalable web applications and backend systems with Java, Spring Boot, and React." />
+    content="Building scalable Spring Boot microservices, ACID-compliant relational backends, React interfaces, and AI-powered web systems." />
   <meta property="og:image" content="https://govinddangi.vercel.app/profile.jpg" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://govinddangi.vercel.app/" />
-  <meta property="twitter:title" content="Govind Dangi | Java Full Stack Developer & Software Engineer" />
+  <meta property="twitter:title" content="Govind Dangi | AI + Java Full Stack Developer &amp; Software Engineer" />
   <meta property="twitter:description"
-    content="Govind Dangi is a Java Full Stack Developer and Software Engineer building scalable web applications and backend systems with Java, Spring Boot, and React." />
+    content="Building scalable Spring Boot microservices, ACID-compliant relational backends, React interfaces, and AI-powered web systems." />
   <meta property="twitter:image" content="https://govinddangi.vercel.app/profile.jpg" />
 
   <!-- Schema.org Markup -->
@@ -40,8 +54,8 @@
       "@type": "Person",
       "name": "Govind Dangi",
       "url": "https://govinddangi.vercel.app/",
-      "jobTitle": "Java Full Stack Developer, Software Engineer",
-      "alumniOf": "B.Tech CSE at PIEMR, Indore",
+      "jobTitle": "AI + Java Full Stack Developer & Software Engineer",
+      "alumniOf": "Prestige Institute of Engineering Management and Research (PIEMR), Indore",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Indore",
@@ -49,33 +63,59 @@
         "addressCountry": "India"
       },
       "knowsAbout": [
-        "Java", "Spring Boot", "React", "MySQL", "Hibernate", "NLP", "REST APIs", "DSA"
+        "Java",
+        "Spring Boot",
+        "Spring Cloud",
+        "Microservices",
+        "REST APIs",
+        "Hibernate / JPA",
+        "MySQL",
+        "PostgreSQL",
+        "React.js",
+        "JavaScript",
+        "Google Gemini AI",
+        "Sentence-BERT NLP"
       ],
       "sameAs": [
         "https://github.com/govinddangi4564",
         "https://www.linkedin.com/in/govinddangi4564/",
-        "https://www.instagram.com/govind_dangiii/"
+        "https://www.threads.net/@govind_dangiii"
       ],
       "hasPart": [
         {
           "@type": "CreativeWork",
-          "name": "HireDrift — Resume Screening System",
-          "description": "NLP-based resume screening system using Sentence-BERT semantic matching."
+          "name": "DelayShield AI — Logistics & Shipment Intelligence",
+          "description": "Google Solution Challenge 2026 Top 106 shortlisted AI logistics decision platform powered by Google Gemini."
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hospital Management System — Microservices Architecture",
+          "description": "Spring Boot and Spring Cloud microservices architecture with Eureka discovery, API Gateway, Config Server, and WebClient."
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Collaborative Workflow Management System",
+          "description": "Jira-style Spring Boot REST backend with PostgreSQL, optimistic locking, and Hibernate Envers audit tracking."
         },
         {
           "@type": "CreativeWork",
           "name": "PathLab Manager",
-          "description": "Full-stack pathology lab management system with 2FA authentication."
+          "description": "Full-stack pathology lab management system with OTP-based 2FA authentication and ACID MySQL transactions."
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "HireDrift — Resume Screening with NLP",
+          "description": "NLP-based resume screening system using Sentence-BERT semantic matching."
         }
       ]
     }
   </script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (3 intentional families) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet" />
 </head>
 

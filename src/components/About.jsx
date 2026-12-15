@@ -1,161 +1,151 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import SectionParallax from './SectionParallax';
-import ArchitectureSimulator from './ArchitectureSimulator';
-import { ShieldCheck, Database, Layers, Sparkles, CheckCircle2, Code2, Server, Globe } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ShieldCheck,
+  Database,
+  Layers,
+  CheckCircle2,
+  Server,
+  BrainCircuit,
+} from "lucide-react";
 
 const principles = [
   {
-    id: 'backend',
-    title: 'Java Backend Core',
+    id: "backend",
+    shortLabel: "Backend",
+    title: "Java & Microservices Core",
     icon: Server,
-    desc: 'Deep architecture in Java, Spring Boot, Servlets, and Hibernate. Engineering modular APIs, session management, and scalable services.',
-    points: ['RESTful API Design', 'Spring Data JPA & Hibernate', 'Multi-tier MVC Architecture'],
+    desc: "Designing modular REST APIs and event-driven services with Java 17+, Spring Boot, Spring Cloud (Eureka, API Gateway, Config Server), and Hibernate/JPA.",
+    points: ["Spring Boot & REST", "Eureka & API Gateway", "Optimistic Locking & Envers"],
   },
   {
-    id: 'database',
-    title: 'ACID Data Layer',
+    id: "ai",
+    shortLabel: "AI & NLP",
+    title: "Applied AI & NLP Integration",
+    icon: BrainCircuit,
+    desc: "Connecting full-stack applications with LLM reasoning, semantic search, and multimodal workflows using Google Gemini AI, FastAPI, Sentence-BERT, and Web Speech API.",
+    points: ["Google Gemini Pipelines", "Sentence-BERT Matching", "Bilingual Voice Interfaces"],
+  },
+  {
+    id: "database",
+    shortLabel: "Data",
+    title: "ACID Persistence & Caching",
     icon: Database,
-    desc: 'Relational schema design in MySQL & PostgreSQL. Emphasizing transactional integrity, optimized indexes, and normalized tables.',
-    points: ['Normalized Schema Design', 'JDBC Transaction Boundaries', 'Query Performance Tuning'],
+    desc: "Structuring normalized relational schemas in MySQL and PostgreSQL alongside Redis caching, H2 testing, and explicit transactional boundaries.",
+    points: ["MySQL & PostgreSQL", "JDBC / JPA Transactions", "Redis Rate Limiting & Cache"],
   },
   {
-    id: 'security',
-    title: 'Security & Auth',
+    id: "security",
+    shortLabel: "Security",
+    title: "Authentication & Guard Rails",
     icon: ShieldCheck,
-    desc: 'Zero-trust defensive engineering: BCrypt password hashing, session tokens, and 2FA OTP authentication pipelines.',
-    points: ['BCrypt Cryptographic Hashing', 'OTP-based 2FA Verification', 'Role-Based Access Control (RBAC)'],
-  },
-  {
-    id: 'frontend',
-    title: 'Full-Stack Integration',
-    icon: Globe,
-    desc: 'Connecting enterprise backend systems with responsive React UIs, dynamic state management, and low-latency client rendering.',
-    points: ['React & Component Architecture', 'Tailwind & Modern CSS', 'Seamless REST Consumption'],
+    desc: "Protecting APIs with BCrypt password hashing, stateless JWT tokens, rotating HttpOnly refresh cookies, OTP-based 2FA, and role-based access control.",
+    points: ["Spring Security & JWT", "OTP-Based 2FA Flows", "Role-Based Access Control"],
   },
 ];
 
 const archPipeline = [
-  { step: '01', title: 'Data Tier', tech: 'MySQL / PostgreSQL', desc: 'Normalized tables, ACID transactions & foreign keys' },
-  { step: '02', title: 'Service Tier', tech: 'Java / Spring Boot', desc: 'Business logic, validation & security filtering' },
-  { step: '03', title: 'API Gateway', tech: 'RESTful Endpoints', desc: 'JSON payloads, status codes & CORS handling' },
-  { step: '04', title: 'Client Tier', tech: 'React / Webpack', desc: 'Interactive SPA, responsive layouts & 3D WebGL' },
+  {
+    step: "01",
+    title: "Client Layer",
+    tech: "React.js · Vite · Next.js",
+    desc: "Accessible responsive UIs consuming typed REST & WebSocket streams.",
+  },
+  {
+    step: "02",
+    title: "API & Auth Edge",
+    tech: "API Gateway · JWT · 2FA",
+    desc: "Route forwarding, CORS policy, rate limiting, and stateless token checks.",
+  },
+  {
+    step: "03",
+    title: "Service & AI Tier",
+    tech: "Spring Boot · Gemini · FastAPI",
+    desc: "Domain logic, event messaging (Kafka), and semantic AI orchestration.",
+  },
+  {
+    step: "04",
+    title: "Persistence Tier",
+    tech: "MySQL · PostgreSQL · Redis",
+    desc: "ACID transactions, audit revisions (Envers), and low-latency caching.",
+  },
 ];
 
 export default function About() {
-  const [activePrinciple, setActivePrinciple] = useState('backend');
-
-  const currentPrinciple = principles.find((p) => p.id === activePrinciple) || principles[0];
+  const [activePrinciple, setActivePrinciple] = useState("backend");
+  const currentPrinciple =
+    principles.find((p) => p.id === activePrinciple) || principles[0];
 
   return (
-    <SectionParallax id="about" className="section-container">
+    <section id="about" className="section-container relative z-10">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-          <span className="font-mono text-[0.74rem] uppercase tracking-widest text-rose-300 font-semibold">
-            01. about me
-          </span>
+        <div className="section-eyebrow mb-2">
+          <span className="w-2 h-2 rounded-full bg-accent" />
+          <span>01. About Me</span>
         </div>
-        <h2 className="font-syne text-3xl sm:text-5xl font-bold text-white tracking-tight">
-          Govind Dangi
-        </h2>
+        <h2 className="section-heading">Engineering Systems That Hold Up</h2>
       </motion.div>
 
-      {/* 2-COLUMN EDITORIAL GRID */}
-      <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-[1fr_2fr] items-start mb-10 sm:mb-16">
-        {/* LEFT COLUMN: Approach & Photo Card */}
-        <div className="flex flex-col gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="text-white"
-          >
-            <div className="font-semibold text-lg sm:text-xl">My approach to the work is</div>
-            <div className="font-serif font-normal italic text-xl sm:text-2xl text-rose-300">
-              logic, consistency, and rationality
+      <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 lg:gap-12 items-start mb-10 sm:mb-12">
+        {/* Profile Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="relative w-full max-w-[260px] aspect-[4/5] mx-auto md:mx-0 rounded-2xl border border-[var(--border-strong)] bg-surface overflow-hidden shadow-lg group"
+        >
+          <img
+            src="/profile.jpg"
+            alt="Govind Dangi"
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+            className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+          <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/15 px-3 py-2">
+            <div className="flex items-center gap-1.5 text-emerald-400 font-mono text-[0.62rem] font-semibold">
+              <CheckCircle2 size={11} />
+              <span>B.Tech CSE · 2023–2027</span>
             </div>
-          </motion.div>
-
-          {/* Photo Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative w-full max-w-[260px] aspect-[4/5] mx-auto md:mx-0 rounded-2xl border border-zinc-800 bg-zinc-900/80 overflow-hidden shadow-lg group"
-          >
-            <img
-              src="/profile.jpg"
-              alt="Govind Dangi"
-              onError={(e) => {
-                e.target.style.display = 'none';
-                e.target.nextSibling.style.display = 'flex';
-              }}
-              className="absolute inset-0 w-full h-full object-cover filter brightness-[0.95] contrast-105 group-hover:brightness-105 group-hover:scale-105 transition-all duration-500 z-10"
-            />
-
-            <div className="hidden absolute inset-0 bg-zinc-900 items-center justify-center text-zinc-400 font-mono text-[0.68rem] text-center px-4 border border-dashed border-zinc-700 rounded-2xl z-0">
+            <div className="text-white font-syne text-sm font-bold mt-0.5">
               Govind Dangi
             </div>
+          </div>
+        </motion.div>
 
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 z-30 bg-black/85 backdrop-blur-md px-3 py-2 rounded-xl border border-zinc-800">
-              <div className="flex items-center gap-1.5 text-emerald-400 font-mono text-[0.6rem] sm:text-[0.65rem] font-bold">
-                <CheckCircle2 size={11} />
-                <span>Verified Developer</span>
-              </div>
-              <div className="text-white font-syne text-[0.75rem] sm:text-[0.82rem] font-bold">Govind Dangi · SDE</div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* RIGHT COLUMN: Bio Narrative + Socials + Principles */}
+        {/* Narrative + Specialization Tabs */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
           className="flex flex-col gap-6"
         >
-          <div className="font-body text-[0.95rem] sm:text-[1.05rem] text-zinc-300 leading-relaxed space-y-4">
+          <div className="font-body text-[0.96rem] sm:text-[1.04rem] text-muted leading-relaxed space-y-3.5 max-w-2xl">
+            <p className="text-text text-[1.02rem] sm:text-[1.1rem] font-medium leading-relaxed">
+              I&apos;m Govind Dangi, an AI + Java Full Stack Developer pursuing B.Tech
+              in Computer Science &amp; Engineering at PIEMR, Indore.
+            </p>
             <p>
-              I&apos;m <span className="text-white font-semibold">Govind Dangi</span>, a Software Engineer &amp; Java Full Stack Developer pursuing B.Tech in Computer Science &amp; Engineering (2023–2027) at Prestige Institute of Engineering Management &amp; Research, Indore.
-            </p>
-            <p className="text-zinc-400 text-[0.9rem] sm:text-[0.98rem]">
-              I specialize in designing and architecting robust software systems — from normalized ACID-compliant relational schemas and secure multi-tier Java / Spring Boot APIs to responsive React user interfaces. In every project, research and understanding system constraints come first before writing clean, performant code.
+              I enjoy taking products from schema design and backend architecture to
+              clean, responsive user interfaces — whether building distributed Spring
+              Cloud microservices, securing APIs with JWT and 2FA, or integrating
+              Google Gemini and NLP pipelines for real-world decision workflows.
             </p>
           </div>
 
-          {/* Social Links */}
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            {[
-              { href: "https://github.com/govinddangi4564", label: "GitHub" },
-              { href: "https://www.linkedin.com/in/govinddangi4564/", label: "LinkedIn" },
-              { href: "https://www.threads.net/@govind_dangiii", label: "Threads" },
-              { href: "/govind-resume.pdf", label: "Resume PDF" },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer me"
-                className="px-3.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-300 font-mono text-[0.72rem] sm:text-[0.76rem] font-semibold hover:text-white hover:border-zinc-600 hover:bg-zinc-800 transition-all"
-              >
-                <span>{s.label}</span>
-              </a>
-            ))}
-          </div>
-
-          {/* Quick Principle Selector Tabs */}
-          <div className="pt-4 border-t border-zinc-800">
-            <span className="font-mono text-[0.65rem] sm:text-[0.7rem] uppercase tracking-wider text-zinc-400 block mb-2.5 font-semibold">
-              Core Engineering Specializations:
+          {/* Core Specializations Switcher */}
+          <div className="pt-4 border-t border-[var(--border)]">
+            <span className="font-mono text-[0.68rem] uppercase tracking-wider text-dimmed block mb-3 font-semibold">
+              Core Engineering Focus
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {principles.map((p) => {
@@ -163,34 +153,37 @@ export default function About() {
                 return (
                   <button
                     key={p.id}
-                    onClick={() => setActivePrinciple(p.id)}
                     type="button"
-                    className={`px-3 py-2 rounded-xl font-mono text-[0.68rem] sm:text-[0.74rem] font-semibold transition-all flex items-center justify-center gap-1.5 ${isSelected
-                        ? 'bg-white text-black font-bold shadow-md'
-                        : 'bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                      }`}
+                    onClick={() => setActivePrinciple(p.id)}
+                    className={`px-3 py-2.5 rounded-xl font-mono text-[0.72rem] font-semibold transition-all flex items-center justify-center gap-1.5 border ${
+                      isSelected
+                        ? "cta-primary border-transparent shadow-sm"
+                        : "bg-surface border-[var(--border)] text-muted hover:text-text hover:border-[var(--border-strong)]"
+                    }`}
                   >
                     <p.icon size={13} />
-                    <span>{p.title.split(' ')[0]}</span>
+                    <span>{p.shortLabel}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active Principle Details */}
-            <div className="mt-3 p-4 sm:p-5 rounded-xl bg-zinc-900/50 border border-zinc-800 flex flex-col gap-2">
+            <div className="mt-3 p-4 sm:p-5 rounded-2xl surface-card flex flex-col gap-2.5">
               <div className="flex items-center gap-2">
-                <currentPrinciple.icon size={16} className="text-white" />
-                <span className="font-syne text-[0.88rem] sm:text-[0.95rem] font-bold text-white">
+                <currentPrinciple.icon size={16} className="text-accent" />
+                <h3 className="font-syne text-[0.95rem] sm:text-base font-bold text-text">
                   {currentPrinciple.title}
-                </span>
+                </h3>
               </div>
-              <p className="font-body text-[0.82rem] sm:text-[0.88rem] text-zinc-400 leading-normal">
+              <p className="font-body text-[0.86rem] sm:text-[0.9rem] text-muted leading-relaxed">
                 {currentPrinciple.desc}
               </p>
-              <div className="flex flex-wrap gap-1.5 mt-1">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {currentPrinciple.points.map((pt) => (
-                  <span key={pt} className="text-[0.6rem] sm:text-[0.65rem] py-0.5 px-2.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300 font-mono">
+                  <span
+                    key={pt}
+                    className="font-mono text-[0.64rem] px-2.5 py-1 rounded-md bg-surface-elevated border border-[var(--border)] text-text"
+                  >
                     {pt}
                   </span>
                 ))}
@@ -200,56 +193,53 @@ export default function About() {
         </motion.div>
       </div>
 
-      {/* INTERACTIVE SYSTEM & ACID TRANSACTION SIMULATOR */}
-      <ArchitectureSimulator />
-
-      {/* INTERACTIVE ARCHITECTURE BLUEPRINT */}
+      {/* 4-Tier Delivery Pipeline */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="p-5 sm:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-sm"
+        transition={{ duration: 0.45 }}
+        className="surface-card rounded-2xl p-5 sm:p-7"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 sm:mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div className="flex items-center gap-2">
-            <Layers size={18} className="text-zinc-300" />
-            <h3 className="font-syne text-[1.05rem] sm:text-[1.2rem] font-bold text-white">
-              System Architecture &amp; Delivery Pipeline
+            <Layers size={17} className="text-accent" />
+            <h3 className="font-syne text-base sm:text-lg font-bold text-text">
+              Standard Full-Stack Architecture
             </h3>
           </div>
-          <span className="font-mono text-[0.62rem] sm:text-[0.68rem] text-zinc-300 bg-zinc-900 border border-zinc-700 px-3 py-1 rounded-full self-start font-semibold">
-            Standard Production Stack
-          </span>
+          <span className="accent-badge self-start">4-Tier Blueprint</span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {archPipeline.map((node, i) => (
-            <div key={node.step} className="p-3.5 sm:p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/90 group hover:border-zinc-700 transition-all">
-              <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                <span className="font-mono text-[0.62rem] sm:text-[0.68rem] text-zinc-400 font-bold">
+            <div
+              key={node.step}
+              className="p-4 rounded-xl bg-surface-elevated/75 border border-[var(--border)] hover:border-accent/40 transition-colors"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-[0.65rem] font-bold text-accent">
                   STEP {node.step}
                 </span>
                 {i < archPipeline.length - 1 && (
-                  <span className="hidden lg:inline font-mono text-[0.75rem] text-zinc-600 group-hover:text-zinc-300 transition-colors">
+                  <span className="hidden lg:inline font-mono text-xs text-dimmed">
                     →
                   </span>
                 )}
               </div>
-              <h4 className="font-syne text-[0.88rem] sm:text-[0.98rem] font-bold text-white mb-0.5 truncate">
+              <h4 className="font-syne text-[0.95rem] font-bold text-text">
                 {node.title}
               </h4>
-              <div className="font-mono text-[0.65rem] sm:text-[0.72rem] text-zinc-400 mb-1 font-medium truncate">
+              <div className="font-mono text-[0.68rem] text-muted mt-0.5 mb-2">
                 {node.tech}
               </div>
-              <p className="font-body text-[0.74rem] sm:text-[0.8rem] text-zinc-400 leading-relaxed line-clamp-2 sm:line-clamp-none">
+              <p className="font-body text-[0.78rem] text-muted leading-relaxed">
                 {node.desc}
               </p>
             </div>
           ))}
         </div>
       </motion.div>
-    </SectionParallax>
+    </section>
   );
 }
-
