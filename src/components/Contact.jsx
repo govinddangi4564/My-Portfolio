@@ -374,7 +374,7 @@ export default function Contact({ onOpenRecruiterModal }) {
                   id="contact-name"
                   type="text"
                   required
-                  placeholder="Alex Mercer"
+                  placeholder="Your Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full bg-surface-elevated border border-[var(--border)] rounded-xl px-4 py-2.5 font-body text-base sm:text-sm text-text placeholder:text-dimmed outline-none focus:border-accent transition-colors"
@@ -392,7 +392,7 @@ export default function Contact({ onOpenRecruiterModal }) {
                   id="contact-email"
                   type="email"
                   required
-                  placeholder="alex@company.com"
+                  placeholder="Your Email Address"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full bg-surface-elevated border border-[var(--border)] rounded-xl px-4 py-2.5 font-body text-base sm:text-sm text-text placeholder:text-dimmed outline-none focus:border-accent transition-colors"

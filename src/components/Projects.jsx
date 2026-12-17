@@ -59,7 +59,7 @@ export default function Projects({ theme, lightVisuals = false }) {
   }, [filteredProjects.length]);
 
   const visibleProjects =
-    selectedCategory === "all" ? filteredProjects.slice(0, 6) : filteredProjects;
+    selectedCategory === "all" ? filteredProjects.slice(0, 3) : filteredProjects;
   const hiddenCount =
     selectedCategory === "all"
       ? Math.max(0, filteredProjects.length - visibleProjects.length)

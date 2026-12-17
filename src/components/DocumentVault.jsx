@@ -12,7 +12,6 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { sound } from "../utils/sound";
 import { trackEvent } from "../utils/analytics";
 
 const manifestUrl = "/vault/manifest.json";
@@ -100,7 +99,6 @@ export default function DocumentVault({ isOpen, onClose }) {
           .filter((document) => document.name)
       );
       setVaultKey(key);
-      sound.playSuccess();
     } catch {
       setError("Unable to unlock the vault. Check the password and try again.");
     } finally {
@@ -178,7 +176,6 @@ export default function DocumentVault({ isOpen, onClose }) {
       );
       trackEvent("document_vault_request", { status: "sent" });
       setRequest({ name: "", company: "", email: "", note: "" });
-      sound.playSuccess();
     } catch {
       setRequestStatus(
         "Could not send the request. Please contact Govind directly."

@@ -40,7 +40,7 @@ export default function Terminal({ isOpen, onClose }) {
     projects: `Projects (${projects.length}):\n${projectSummary}`,
     project: `Projects (${projects.length}):\n${projectSummary}`,
     skills:
-      "Backend: Java 17, Spring Boot, Spring Cloud, Hibernate/JPA, Envers, Spring Security, JWT, REST APIs, WebSocket, Kafka\nAI & Data: Google Gemini AI, Python, FastAPI, Sentence-BERT NLP, Web Speech API\nFrontend: React.js, Next.js, JavaScript (ES6+), Tailwind CSS, HTML5/CSS3, Bootstrap\nData & Cloud: MySQL, PostgreSQL, Redis, MongoDB, Docker, Git/GitHub, Maven, Postman, GCP",
+      "Backend: Java 17, Spring Boot, Spring Cloud, Hibernate/JPA, Envers, Spring Security, JWT, REST APIs, WebSocket, Kafka\nAI & Data: Google Gemini AI, Python, FastAPI, Sentence-BERT NLP, Web Speech API\nFrontend: React.js, JavaScript (ES6+), Tailwind CSS, HTML5/CSS3, Bootstrap\nData & Cloud: MySQL, PostgreSQL, Redis, MongoDB, Docker, Git/GitHub, Maven, Postman, GCP",
     achievements:
       "1. Google Solution Challenge 2026 — Top 106 Shortlist (Build with AI, India) with DelayShield AI (85,000+ developers)\n2. HackXcelerate 2K26 (GDGoC, PIEMR) — Built VoiceTriage bilingual AI emergency triage\n3. Urjotsav 2K26 — Presented HireDrift+ NLP resume screening system",
     education:

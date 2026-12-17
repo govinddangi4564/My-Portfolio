@@ -10,8 +10,6 @@ import {
   Terminal,
   Sun,
   Moon,
-  Volume2,
-  VolumeX,
   Trophy,
   GraduationCap,
   Command,
@@ -20,7 +18,6 @@ import {
 } from "lucide-react";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
-import { sound } from "../utils/sound";
 import { trackEvent } from "../utils/analytics";
 
 function navigateHash(hash) {
@@ -33,8 +30,6 @@ function PaletteInner({
   theme,
   onOpenTerminal,
   onOpenAssistant,
-  soundEnabled,
-  onToggleSound,
 }) {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -139,7 +134,6 @@ function PaletteInner({
           navigator.clipboard.writeText("govinddangi585@gmail.com");
           trackEvent("email_copy", { source: "command_palette" });
           setCopiedEmail(true);
-          sound.playSuccess();
           setTimeout(() => onClose(), 600);
         },
       },
@@ -186,16 +180,8 @@ function PaletteInner({
         category: "Preferences",
         onSelect: () => onToggleTheme(),
       },
-      {
-        id: "sound",
-        title: `${soundEnabled ? "Mute" : "Enable"} Audio Feedback`,
-        subtitle: "Subtle Web Audio UI clicks",
-        icon: soundEnabled ? Volume2 : VolumeX,
-        category: "Preferences",
-        onSelect: () => onToggleSound(),
-      },
     ],
-    [copiedEmail, onClose, onOpenAssistant, onOpenTerminal, onToggleSound, onToggleTheme, soundEnabled, theme]
+    [copiedEmail, onClose, onOpenAssistant, onOpenTerminal, onToggleTheme, theme]
   );
 
   const filtered = actions.filter(
@@ -212,14 +198,11 @@ function PaletteInner({
     if (e.key === "ArrowDown" && filtered.length) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filtered.length);
-      sound.playHover();
     } else if (e.key === "ArrowUp" && filtered.length) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
-      sound.playHover();
     } else if (e.key === "Enter" && filtered[safeIndex]) {
       e.preventDefault();
-      sound.playClick();
       filtered[safeIndex].onSelect();
     } else if (e.key === "Escape") {
       onClose();
@@ -272,7 +255,6 @@ function PaletteInner({
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  sound.playClick();
                   item.onSelect();
                 }}
                 onMouseEnter={() => setSelectedIndex(idx)}

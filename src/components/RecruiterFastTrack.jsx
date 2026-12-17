@@ -15,7 +15,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { profile } from "../data/profile";
-import { sound } from "../utils/sound";
 import { trackEvent } from "../utils/analytics";
 
 const targetRoles = [
@@ -54,7 +53,6 @@ export default function RecruiterFastTrack({
       source: "recruiter_modal",
     });
     setCopiedType(type);
-    sound.playSuccess();
     setTimeout(() => setCopiedType(null), 2000);
   };
 

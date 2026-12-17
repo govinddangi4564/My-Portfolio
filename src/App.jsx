@@ -16,7 +16,6 @@ import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import useMediaQuery from "./hooks/useMediaQuery";
-import { sound } from "./utils/sound";
 import { trackCampaignLanding, trackEvent } from "./utils/analytics";
 
 const Terminal = lazy(() => import("./components/Terminal"));
@@ -40,7 +39,6 @@ export default function App() {
   const [isRecruiterModalOpen, setIsRecruiterModalOpen] = useState(false);
   const [isDocumentVaultOpen, setIsDocumentVaultOpen] = useState(false);
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(() => sound.enabled);
 
   const isTouchDevice = useMediaQuery("(pointer: coarse)");
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
@@ -127,13 +125,11 @@ export default function App() {
         if (tag !== "INPUT" && tag !== "TEXTAREA") {
           e.preventDefault();
           setIsTerminalOpen((prev) => !prev);
-          sound.playClick();
         }
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
-        sound.playClick();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -142,8 +138,6 @@ export default function App() {
 
   const toggleTheme = () =>
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-
-  const toggleSound = () => setSoundEnabled(sound.toggle());
 
   const appTree = (
     <MotionConfig reducedMotion="user">
@@ -171,8 +165,6 @@ export default function App() {
                 trackEvent("assistant_open", { source: "command_palette" });
                 setIsAssistantOpen(true);
               }}
-              soundEnabled={soundEnabled}
-              onToggleSound={toggleSound}
             />
           </Suspense>
         )}
@@ -206,8 +198,6 @@ export default function App() {
             trackEvent("scorecard_open", { source: "navbar" });
             setIsRecruiterModalOpen(true);
           }}
-          soundEnabled={soundEnabled}
-          onToggleSound={toggleSound}
         />
 
         <AnimatePresence mode="wait">
@@ -270,7 +260,6 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
-              sound.playClick();
               trackEvent("assistant_open", { source: "floating_button" });
               setIsAssistantOpen(true);
             }}

@@ -17,45 +17,50 @@ function localApiDevPlugin(env) {
         process.env.VITE_CAL_LINK = env.VITE_CAL_LINK;
       }
 
-      server.middlewares.use('/api/chat', async (req, res) => {
-        try {
-          const chunks = [];
-          for await (const chunk of req) {
-            chunks.push(chunk);
+      const attachApiRoute = (route, modulePath) => {
+        server.middlewares.use(route, async (req, res) => {
+          try {
+            const chunks = [];
+            for await (const chunk of req) {
+              chunks.push(chunk);
+            }
+            const rawBody = Buffer.concat(chunks).toString('utf8');
+            const { default: handler } = await import(modulePath);
+
+            const mockReq = {
+              method: req.method,
+              headers: req.headers,
+              socket: req.socket,
+              body: rawBody,
+            };
+
+            const mockRes = {
+              setHeader(name, value) {
+                res.setHeader(name, value);
+              },
+              status(code) {
+                res.statusCode = code;
+                return this;
+              },
+              json(payload) {
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.end(JSON.stringify(payload));
+                return this;
+              },
+            };
+
+            await handler(mockReq, mockRes);
+          } catch (err) {
+            console.error(`Local ${route} middleware error:`, err);
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ error: 'Local API middleware error.' }));
           }
-          const rawBody = Buffer.concat(chunks).toString('utf8');
-          const { default: handler } = await import('./api/chat.js');
+        });
+      };
 
-          const mockReq = {
-            method: req.method,
-            headers: req.headers,
-            socket: req.socket,
-            body: rawBody,
-          };
-
-          const mockRes = {
-            setHeader(name, value) {
-              res.setHeader(name, value);
-            },
-            status(code) {
-              res.statusCode = code;
-              return this;
-            },
-            json(payload) {
-              res.setHeader('Content-Type', 'application/json; charset=utf-8');
-              res.end(JSON.stringify(payload));
-              return this;
-            },
-          };
-
-          await handler(mockReq, mockRes);
-        } catch (err) {
-          console.error('Local /api/chat middleware error:', err);
-          res.statusCode = 500;
-          res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          res.end(JSON.stringify({ error: 'Local API middleware error.' }));
-        }
-      });
+      attachApiRoute('/api/chat', './api/chat.js');
+      attachApiRoute('/api/github-contributions', './api/github-contributions.js');
     },
   };
 }

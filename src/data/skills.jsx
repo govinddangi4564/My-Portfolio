@@ -23,7 +23,6 @@ import {
   SiGooglecloud,
   SiGooglegemini,
   SiFastapi,
-  SiNextdotjs,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { TbApi, TbNetwork, TbMicrophone } from "react-icons/tb";
@@ -124,12 +123,6 @@ export const skillTabs = {
       icon: <SiReact className="text-[#61DAFB]" />,
       tier: "UI Library",
       usedIn: "Component Architecture, Hooks & Full-Stack SPAs",
-    },
-    {
-      name: "Next.js",
-      icon: <SiNextdotjs className="text-text" />,
-      tier: "React Framework",
-      usedIn: "LifeLine AI Patient Triage & Routing Frontend",
     },
     {
       name: "JavaScript (ES6+)",

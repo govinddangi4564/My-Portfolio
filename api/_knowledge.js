@@ -28,7 +28,7 @@ EDUCATION:
 TECHNICAL SKILLS:
 - Backend & Microservices: Java 17/21, Spring Boot, Spring Cloud (Eureka Service Discovery, Config Server, API Gateway, WebClient, Load Balancing), Spring Security, Spring AOP, Hibernate / JPA, Hibernate Envers, Optimistic Locking, REST APIs, WebSocket (STOMP), JSP / Servlets, Apache Tomcat, JDBC, Apache Kafka, JWT, BCrypt, RBAC, JUnit
 - AI & Integration: Google Gemini AI, Python, FastAPI, Sentence-BERT (NLP semantic matching), Web Speech API (Hindi/English bilingual voice input)
-- Frontend & UI: React.js, Next.js, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, Bootstrap, Framer Motion, Three.js / WebGL
+- Frontend & UI: React.js, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, Bootstrap, Framer Motion, Three.js / WebGL
 - Databases, Cloud & DevOps: MySQL, PostgreSQL, Redis, H2 Console, MongoDB, Supabase, Docker, Git & GitHub, Apache Maven, Postman, Swagger/OpenAPI, Google Cloud Platform (GCP), Vercel, Render, Firebase Hosting
 
 KEY PROJECTS:
@@ -65,7 +65,7 @@ KEY PROJECTS:
    - GitHub: https://github.com/govinddangi4564/PathologyLab-Management-System | Live: https://pathology-lab-java.onrender.com/
 8. LifeLine AI (VoiceTriage) — Emergency Triage & Routing (HackXcelerate 2K26, GDGoC PIEMR)
    - Bilingual Hindi/English voice-first emergency triage system with Web Speech API, Google Gemini AI triage analysis, report upload, and Google Maps hospital routing.
-   - Stack: Next.js, Node.js, Express, MongoDB, Google Gemini AI, Google Maps API, Tailwind CSS.
+   - Stack: React.js, Node.js, Express, MongoDB, Google Gemini AI, Google Maps API, Tailwind CSS.
    - GitHub: https://github.com/govinddangi4564/MediRoute_AI | Live: https://medi-route-ai-frontend.vercel.app/
 9. E-Commerce DAL — Spring Boot & JPA
    - Modular Data Access Layer with Spring Data JPA repositories, transactional boundaries, entity relationship mappings, and Swagger/OpenAPI docs.
@@ -79,9 +79,6 @@ KEY PROJECTS:
 12. E-Commerce Management System
     - Shopkeeper-oriented CRUD & reporting web app using MVC + DAO pattern with Java Servlets, JSP, JDBC, and MySQL.
     - GitHub: https://github.com/govinddangi4564/Ecommerce-Management-System
-13. ClimateAct — Gamified Eco Platform
-    - Carbon footprint calculator, live Earth vitals dashboard, 1.5°C climate clock, and XP Eco-Rewards marketplace.
-    - GitHub: https://github.com/govinddangi4564/ClimateAct-Gamified-Eco-Platform | Live: https://climate-change-prediction.vercel.app
 
 ACHIEVEMENTS, HACKATHONS & WORKSHOPS:
 - Google Solution Challenge 2026 — Top 106 Shortlist (Build with AI, India) with DelayShield AI (out of 85,000+ student developers & 6,700+ prototypes).

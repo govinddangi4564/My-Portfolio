@@ -48,7 +48,7 @@ const archPipeline = [
   {
     step: "01",
     title: "Client Layer",
-    tech: "React.js · Vite · Next.js",
+    tech: "React.js · Vite · Tailwind CSS",
     desc: "Accessible responsive UIs consuming typed REST & WebSocket streams.",
   },
   {

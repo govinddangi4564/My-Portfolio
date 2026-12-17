@@ -6,12 +6,9 @@ import {
   Sun,
   Moon,
   Terminal as TerminalIcon,
-  Volume2,
-  VolumeX,
   Search,
   ArrowUpRight,
 } from "lucide-react";
-import { sound } from "../utils/sound";
 import { trackEvent } from "../utils/analytics";
 
 const navLinks = [
@@ -29,8 +26,6 @@ export default function Navbar({
   onOpenTerminal,
   onOpenCommandPalette,
   onOpenRecruiterModal,
-  soundEnabled,
-  onToggleSound,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -90,7 +85,6 @@ export default function Navbar({
           <a
             href="#"
             onClick={() => {
-              sound.playClick();
               setMobileOpen(false);
             }}
             className="flex items-center gap-2 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
@@ -107,7 +101,6 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => {
-              sound.playClick();
               onOpenRecruiterModal();
             }}
             className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-secondary/10 border border-accent-secondary/35 text-accent-secondary font-mono text-[0.64rem] font-semibold hover:bg-accent-secondary/20 transition-colors shrink-0 whitespace-nowrap"
@@ -127,7 +120,6 @@ export default function Navbar({
               <a
                 key={link.label}
                 href={link.href}
-                onClick={() => sound.playClick()}
                 className={`relative font-mono text-[0.68rem] xl:text-[0.7rem] uppercase tracking-wider px-2.5 xl:px-3 py-1.5 rounded-full transition-colors whitespace-nowrap ${
                   isActive
                     ? "text-text font-semibold"
@@ -152,7 +144,6 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => {
-              sound.playClick();
               onOpenCommandPalette();
             }}
             className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-[var(--border)] bg-surface-elevated/80 text-muted hover:text-text hover:border-[var(--border-strong)] transition-colors font-mono text-[0.68rem]"
@@ -167,22 +158,7 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={onToggleSound}
-            className="hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border)] bg-surface-elevated/80 text-muted hover:text-text hover:border-[var(--border-strong)] transition-colors"
-            aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
-            title={soundEnabled ? "Audio feedback on" : "Audio feedback muted"}
-          >
-            {soundEnabled ? (
-              <Volume2 size={13} className="text-accent" />
-            ) : (
-              <VolumeX size={13} />
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={() => {
-              sound.playClick();
               onToggleTheme();
             }}
             className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--border)] bg-surface-elevated/80 text-muted hover:text-text hover:border-[var(--border-strong)] transition-colors"
@@ -195,7 +171,6 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => {
-              sound.playClick();
               onOpenTerminal();
             }}
             className="hidden lg:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[var(--border)] bg-surface-elevated/80 text-muted hover:text-text hover:border-accent/40 font-mono text-[0.68rem] uppercase transition-colors"
@@ -210,7 +185,6 @@ export default function Navbar({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              sound.playClick();
               trackEvent("resume_open", { source: "navbar" });
             }}
             className="hidden md:inline-flex items-center gap-1 h-8 px-3.5 rounded-full cta-primary font-mono text-[0.7rem] font-semibold uppercase tracking-wide"
@@ -245,7 +219,6 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => {
-                  sound.playClick();
                   setMobileOpen(false);
                   onOpenRecruiterModal();
                 }}
@@ -261,7 +234,6 @@ export default function Navbar({
                     key={link.label}
                     href={link.href}
                     onClick={() => {
-                      sound.playClick();
                       setMobileOpen(false);
                     }}
                     className="font-mono text-[0.76rem] uppercase tracking-wider text-muted hover:text-text hover:bg-surface-elevated border border-transparent hover:border-[var(--border)] rounded-xl min-h-[42px] flex items-center justify-center px-3 transition-colors"
@@ -292,14 +264,6 @@ export default function Navbar({
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-surface-elevated font-mono text-[0.7rem] text-muted hover:text-text"
                   >
                     <TerminalIcon size={13} /> CLI
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onToggleSound}
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border)] bg-surface-elevated text-muted hover:text-text"
-                    aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
-                  >
-                    {soundEnabled ? <Volume2 size={14} className="text-accent" /> : <VolumeX size={14} />}
                   </button>
                 </div>
 

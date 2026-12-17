@@ -3,7 +3,6 @@ import {
   FlaskConical,
   ShoppingCart,
   Ship,
-  Globe,
   HeartPulse,
   Database,
   Layers,
@@ -15,30 +14,7 @@ import {
 } from "lucide-react";
 
 export const projects = [
-  {
-    id: "delayshield-ai",
-    name: "DelayShield AI — Logistics Intelligence",
-    shortName: "DelayShield AI",
-    color: "#38bdf8",
-    bgImage:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
-    Icon: Ship,
-    status: "live",
-    featured: true,
-    categories: ["ai", "web"],
-    highlight: "Google Solution Challenge 2026 · Top 106",
-    archLabel: "AI Decision Platform · Google Gemini",
-    description:
-      "Intelligent logistics decision platform selected among the Top 106 teams out of 85,000+ student developers nationwide in Google Solution Challenge 2026 (Build with AI, India). Provides route risk scoring, delay prediction, cost estimation, and multi-modal freight comparison (Air, Ocean, Road).",
-    metrics: [
-      { value: "Top 106", label: "National Shortlist" },
-      { value: "3 Modes", label: "Air / Ocean / Road" },
-      { value: "Gemini", label: "AI Analysis" },
-    ],
-    tags: ["React.js", "Node.js", "Express", "MongoDB", "Google Gemini AI", "REST APIs"],
-    github: "https://github.com/govinddangi4564/DELAYSHIELD-AI",
-    live: "https://delayshield-ai.vercel.app/",
-  },
+  // --- PRIORITY 1: Java, Spring Boot & Microservices ---
   {
     id: "hospital-microservices",
     name: "Hospital Management System — Microservices",
@@ -80,7 +56,7 @@ export const projects = [
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
     Icon: KanbanSquare,
     status: "complete",
-    featured: false,
+    featured: true,
     categories: ["java", "web"],
     archLabel: "Optimistic Locking · Hibernate Envers",
     description:
@@ -93,6 +69,29 @@ export const projects = [
     tags: ["Java 17", "Spring Boot", "Hibernate Envers", "PostgreSQL", "REST APIs", "Maven"],
     github: "https://github.com/govinddangi4564/Collaborative-Workflow-Management-System",
     live: "#",
+  },
+  {
+    id: "ecommerce-dal-springboot",
+    name: "E-Commerce DAL — Spring Boot & JPA",
+    shortName: "Spring DAL",
+    color: "#6DB33F",
+    bgImage:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+    Icon: Layers,
+    status: "complete",
+    featured: false,
+    categories: ["java"],
+    archLabel: "Spring Data JPA · Transactional DAL",
+    description:
+      "Modular Data Access Layer engineered with Spring Boot, Spring Data JPA, and Hibernate featuring repository abstractions, custom transactional boundaries, entity relationship mappings, and OpenAPI/Swagger documentation.",
+    metrics: [
+      { value: "JPA", label: "Repositories" },
+      { value: "ACID", label: "Transactions" },
+      { value: "Swagger", label: "API Docs" },
+    ],
+    tags: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "MySQL", "REST APIs"],
+    github: "https://github.com/govinddangi4564/Ecommerce-DAL-SpringBoot",
+    live: "https://ecommerce-dal.onrender.com/swagger-ui/index.html",
   },
   {
     id: "chatsphere",
@@ -116,6 +115,124 @@ export const projects = [
     tags: ["Java 21", "Spring Boot", "WebSocket", "Redis", "MySQL", "React.js"],
     github: "https://github.com/govinddangi4564/ChatSphere",
     live: "#",
+  },
+  {
+    id: "jwt-security",
+    name: "JWT Security & Stateless Auth Engine",
+    shortName: "JWT Auth",
+    color: "#38bdf8",
+    bgImage:
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+    Icon: Lock,
+    status: "complete",
+    featured: false,
+    categories: ["java"],
+    archLabel: "Stateless Auth · Spring Security",
+    description:
+      "Stateless authentication and authorization service built with Spring Security and JSON Web Tokens (JWT). Implements cryptographic signing, claims validation, expiration handling, and role-based route guard filters.",
+    metrics: [
+      { value: "JWT", label: "Signed Tokens" },
+      { value: "RBAC", label: "Route Guards" },
+      { value: "Stateless", label: "Filters" },
+    ],
+    tags: ["Java", "Spring Security", "JWT", "Cryptography", "REST APIs"],
+    github: "https://github.com/govinddangi4564/JWT-Work",
+    live: "#",
+  },
+  {
+    id: "pathlab-manager",
+    name: "PathLab Manager",
+    shortName: "PathLab",
+    color: "#10b981",
+    bgImage:
+      "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
+    Icon: FlaskConical,
+    status: "live",
+    featured: false,
+    categories: ["java", "web"],
+    archLabel: "MVC + DAO · BCrypt & OTP 2FA",
+    description:
+      "Full-stack pathology lab management platform with separate Admin and Patient modules, BCrypt password hashing, OTP-based 2FA authentication, appointment booking, digital report generation, and ACID-compliant JDBC transactions on MySQL.",
+    metrics: [
+      { value: "2FA", label: "OTP Auth" },
+      { value: "ACID", label: "JDBC Tx" },
+      { value: "RBAC", label: "Admin / User" },
+    ],
+    tags: ["Java", "JSP", "Servlets", "MySQL", "Apache Tomcat", "BCrypt", "Maven"],
+    github: "https://github.com/govinddangi4564/PathologyLab-Management-System",
+    live: "https://pathology-lab-java.onrender.com/",
+  },
+  {
+    id: "ecommerce-dal-hibernate",
+    name: "E-Commerce DAL — Native Hibernate ORM",
+    shortName: "Hibernate DAL",
+    color: "#94a3b8",
+    bgImage:
+      "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=80",
+    Icon: Database,
+    status: "complete",
+    featured: false,
+    categories: ["java"],
+    archLabel: "SessionFactory · HQL & Criteria API",
+    description:
+      "Multi-vendor persistence layer implemented with native Hibernate ORM and SessionFactory architecture. Covers HQL querying, Criteria API filters, caching layers, and explicit transaction lifecycle management.",
+    metrics: [
+      { value: "ORM", label: "Hibernate" },
+      { value: "HQL", label: "Custom Queries" },
+      { value: "ACID", label: "Lifecycle" },
+    ],
+    tags: ["Java", "Hibernate", "HQL", "MySQL", "JDBC"],
+    github: "https://github.com/govinddangi4564/Ecommerce-DAL-Hibernate",
+    live: "#",
+  },
+  {
+    id: "ecommerce-system",
+    name: "E-Commerce Management System",
+    shortName: "E-Commerce",
+    color: "#10b981",
+    bgImage:
+      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=80",
+    Icon: ShoppingCart,
+    status: "complete",
+    featured: false,
+    categories: ["java", "web"],
+    archLabel: "MVC + DAO · CRUD & Reporting",
+    description:
+      "Shopkeeper-oriented e-commerce platform for managing customers, inventory, categories, orders, and reports using clean MVC architecture, DAO abstraction, and JDBC-backed MySQL persistence.",
+    metrics: [
+      { value: "MVC", label: "Architecture" },
+      { value: "DAO", label: "Pattern" },
+      { value: "JDBC", label: "MySQL" },
+    ],
+    tags: ["Java", "JDBC", "Servlets", "JSP", "MySQL"],
+    github: "https://github.com/govinddangi4564/Ecommerce-Management-System",
+    live: "#",
+  },
+
+  // --- PRIORITY 2: AI, NLP & Full-Stack Web ---
+  {
+    id: "delayshield-ai",
+    name: "DelayShield AI — Logistics Intelligence",
+    shortName: "DelayShield AI",
+    color: "#38bdf8",
+    bgImage:
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
+    Icon: Ship,
+    status: "live",
+    featured: false,
+    categories: ["ai", "web"],
+    highlight: "Google Solution Challenge 2026 · Top 106",
+    archLabel: "AI Decision Platform · Google Gemini",
+    description:
+      "Intelligent logistics decision platform selected among the Top 106 teams out of 85,000+ student developers nationwide in Google Solution Challenge 2026 (Build with AI, India). Provides route risk scoring, delay prediction, cost estimation, and multi-modal freight comparison (Air, Ocean, Road).",
+    metrics: [
+      { value: "Top 106", label: "National Shortlist" },
+      { value: "3 Modes", label: "Air / Ocean / Road" },
+      { value: "Gemini", label: "AI Analysis" },
+    ],
+    tags: ["React.js", "Node.js", "Express", "MongoDB", "Google Gemini AI", "REST APIs"],
+    github: "https://github.com/govinddangi4564/DELAYSHIELD-AI",
+    live: "https://delayshield-ai.vercel.app/",
   },
   {
     id: "requirement-analyzer",
@@ -165,29 +282,6 @@ export const projects = [
     live: "https://hiredrift-frontend.vercel.app",
   },
   {
-    id: "pathlab-manager",
-    name: "PathLab Manager",
-    shortName: "PathLab",
-    color: "#10b981",
-    bgImage:
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
-    Icon: FlaskConical,
-    status: "live",
-    featured: false,
-    categories: ["java", "web"],
-    archLabel: "MVC + DAO · BCrypt & OTP 2FA",
-    description:
-      "Full-stack pathology lab management platform with separate Admin and Patient modules, BCrypt password hashing, OTP-based 2FA authentication, appointment booking, digital report generation, and ACID-compliant JDBC transactions on MySQL.",
-    metrics: [
-      { value: "2FA", label: "OTP Auth" },
-      { value: "ACID", label: "JDBC Tx" },
-      { value: "RBAC", label: "Admin / User" },
-    ],
-    tags: ["Java", "JSP", "Servlets", "MySQL", "Apache Tomcat", "BCrypt", "Maven"],
-    github: "https://github.com/govinddangi4564/PathologyLab-Management-System",
-    live: "https://pathology-lab-java.onrender.com/",
-  },
-  {
     id: "lifeline-ai",
     name: "LifeLine AI (VoiceTriage) — Emergency Routing",
     shortName: "LifeLine AI",
@@ -207,123 +301,8 @@ export const projects = [
       { value: "Maps API", label: "Routing" },
       { value: "Gemini", label: "AI Triage" },
     ],
-    tags: ["Next.js", "Node.js", "Express", "MongoDB", "Google Gemini AI", "Tailwind CSS"],
+    tags: ["React.js", "Node.js", "Express", "MongoDB", "Google Gemini AI", "Tailwind CSS"],
     github: "https://github.com/govinddangi4564/MediRoute_AI",
     live: "https://medi-route-ai-frontend.vercel.app/",
-  },
-  {
-    id: "ecommerce-dal-springboot",
-    name: "E-Commerce DAL — Spring Boot & JPA",
-    shortName: "Spring DAL",
-    color: "#6DB33F",
-    bgImage:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
-    Icon: Layers,
-    status: "complete",
-    featured: false,
-    categories: ["java"],
-    archLabel: "Spring Data JPA · Transactional DAL",
-    description:
-      "Modular Data Access Layer engineered with Spring Boot, Spring Data JPA, and Hibernate featuring repository abstractions, custom transactional boundaries, entity relationship mappings, and OpenAPI/Swagger documentation.",
-    metrics: [
-      { value: "JPA", label: "Repositories" },
-      { value: "ACID", label: "Transactions" },
-      { value: "Swagger", label: "API Docs" },
-    ],
-    tags: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "MySQL", "REST APIs"],
-    github: "https://github.com/govinddangi4564/Ecommerce-DAL-SpringBoot",
-    live: "https://ecommerce-dal.onrender.com/swagger-ui/index.html",
-  },
-  {
-    id: "jwt-security",
-    name: "JWT Security & Stateless Auth Engine",
-    shortName: "JWT Auth",
-    color: "#38bdf8",
-    bgImage:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
-    Icon: Lock,
-    status: "complete",
-    featured: false,
-    categories: ["java"],
-    archLabel: "Stateless Auth · Spring Security",
-    description:
-      "Stateless authentication and authorization service built with Spring Security and JSON Web Tokens (JWT). Implements cryptographic signing, claims validation, expiration handling, and role-based route guard filters.",
-    metrics: [
-      { value: "JWT", label: "Signed Tokens" },
-      { value: "RBAC", label: "Route Guards" },
-      { value: "Stateless", label: "Filters" },
-    ],
-    tags: ["Java", "Spring Security", "JWT", "Cryptography", "REST APIs"],
-    github: "https://github.com/govinddangi4564/JWT-Work",
-    live: "#",
-  },
-  {
-    id: "ecommerce-dal-hibernate",
-    name: "E-Commerce DAL — Native Hibernate ORM",
-    shortName: "Hibernate DAL",
-    color: "#94a3b8",
-    bgImage:
-      "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=80",
-    Icon: Database,
-    status: "complete",
-    featured: false,
-    categories: ["java"],
-    archLabel: "SessionFactory · HQL & Criteria API",
-    description:
-      "Multi-vendor persistence layer implemented with native Hibernate ORM and SessionFactory architecture. Covers HQL querying, Criteria API filters, caching layers, and explicit transaction lifecycle management.",
-    metrics: [
-      { value: "ORM", label: "Hibernate" },
-      { value: "HQL", label: "Custom Queries" },
-      { value: "ACID", label: "Lifecycle" },
-    ],
-    tags: ["Java", "Hibernate", "HQL", "MySQL", "JDBC"],
-    github: "https://github.com/govinddangi4564/Ecommerce-DAL-Hibernate",
-    live: "#",
-  },
-  {
-    id: "ecommerce-system",
-    name: "E-Commerce Management System",
-    shortName: "E-Commerce",
-    color: "#10b981",
-    bgImage:
-      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=80",
-    Icon: ShoppingCart,
-    status: "complete",
-    featured: false,
-    categories: ["java", "web"],
-    archLabel: "MVC + DAO · CRUD & Reporting",
-    description:
-      "Shopkeeper-oriented e-commerce platform for managing customers, inventory, categories, orders, and reports using clean MVC architecture, DAO abstraction, and JDBC-backed MySQL persistence.",
-    metrics: [
-      { value: "MVC", label: "Architecture" },
-      { value: "DAO", label: "Pattern" },
-      { value: "JDBC", label: "MySQL" },
-    ],
-    tags: ["Java", "JDBC", "Servlets", "JSP", "MySQL"],
-    github: "https://github.com/govinddangi4564/Ecommerce-Management-System",
-    live: "#",
-  },
-  {
-    id: "climateact",
-    name: "ClimateAct — Gamified Eco Platform",
-    shortName: "ClimateAct",
-    color: "#06b6d4",
-    bgImage:
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80",
-    Icon: Globe,
-    status: "live",
-    featured: false,
-    categories: ["web"],
-    archLabel: "Full-Stack Web · Gamified Tracking",
-    description:
-      "Interactive climate awareness web app featuring a carbon footprint calculator, live Earth vitals dashboard, 1.5°C climate clock, community eco-challenges, and an XP-based Eco-Rewards marketplace.",
-    metrics: [
-      { value: "Live APIs", label: "Earth Vitals" },
-      { value: "XP", label: "Gamified" },
-      { value: "MySQL", label: "Sequelize ORM" },
-    ],
-    tags: ["React.js", "Node.js", "Express", "MySQL", "Sequelize ORM", "Tailwind CSS"],
-    github: "https://github.com/govinddangi4564/ClimateAct-Gamified-Eco-Platform",
-    live: "https://climate-change-prediction.vercel.app",
   },
 ];
